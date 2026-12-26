@@ -89,16 +89,22 @@ namespace tsuukan_v2.Form
             if (string.IsNullOrWhiteSpace(personId))
                 return false;
 
-            var tantoRows = MST.mst_tanto.SELECT_ALL() ?? new List<OBJ.mst_tanto>();
+            var tantoRows = MST.mst_tanto.SELECT_ALL()
+                ?? new List<OBJ.mst_tanto>();
 
-            return tantoRows.Any(x =>
-                string.Equals(Convert.ToString(x.tnt_tanto1).Trim(),
-                              personId.Trim(),
-                              StringComparison.Ordinal)
-                ||
-                string.Equals(Convert.ToString(x.tnt_tanto2).Trim(),
-                              personId.Trim(),
-                              StringComparison.Ordinal));
+            return tantoRows
+                .Where(x => x != null)
+                .Any(x =>
+                    string.Equals(
+                        Convert.ToString(x.tnt_tanto1)?.Trim(),
+                        personId.Trim(),
+                        StringComparison.Ordinal)
+                    ||
+                    string.Equals(
+                        Convert.ToString(x.tnt_tanto2)?.Trim(),
+                        personId.Trim(),
+                        StringComparison.Ordinal)
+                );
         }
         // 今週の担当マスタに既に登録されている社員を確認する
         private bool ConfirmWeeklyDuplicate(OBJ.mst_tanto data, string excludeDay)
