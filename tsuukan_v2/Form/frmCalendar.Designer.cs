@@ -36,9 +36,10 @@ namespace tsuukan_v2.Form
             this.btnNext = new CtrlLib.MyControls.BaseButton();
             this.btnPrev = new CtrlLib.MyControls.BaseButton();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.labelBox52 = new CtrlLib.MyControls.LabelBox();
-            this.labelBox51 = new CtrlLib.MyControls.LabelBox();
-            this.labelBox50 = new CtrlLib.MyControls.LabelBox();
+            this.最終出勤日 = new CtrlLib.MyControls.LabelBox();
+            this.土曜日 = new CtrlLib.MyControls.LabelBox();
+            this.祝日 = new CtrlLib.MyControls.LabelBox();
+            this.平日 = new CtrlLib.MyControls.LabelBox();
             this.panel3 = new System.Windows.Forms.Panel();
             this.lb_56 = new CtrlLib.MyControls.LabelBox();
             this.lb_55 = new CtrlLib.MyControls.LabelBox();
@@ -93,7 +94,7 @@ namespace tsuukan_v2.Form
             this.nichishuku = new System.Windows.Forms.RichTextBox();
             this.labelBox53 = new CtrlLib.MyControls.LabelBox();
             this.panel5 = new System.Windows.Forms.Panel();
-            this.doyobi = new System.Windows.Forms.RichTextBox();
+            this.rtbLastWorkday = new System.Windows.Forms.RichTextBox();
             this.labelBox54 = new CtrlLib.MyControls.LabelBox();
             this.panel7 = new System.Windows.Forms.Panel();
             this.label2 = new CtrlLib.MyControls.Label();
@@ -142,6 +143,7 @@ namespace tsuukan_v2.Form
             this.lb_month.Name = "lb_month";
             this.lb_month.Size = new System.Drawing.Size(84, 37);
             this.lb_month.TabIndex = 3;
+            this.lb_month.TabStop = false;
             this.lb_month.Text = "1月";
             this.lb_month.UseVisualStyleBackColor = true;
             // 
@@ -154,6 +156,7 @@ namespace tsuukan_v2.Form
             this.lb_year.Name = "lb_year";
             this.lb_year.Size = new System.Drawing.Size(87, 37);
             this.lb_year.TabIndex = 2;
+            this.lb_year.TabStop = false;
             this.lb_year.Text = "2027年";
             this.lb_year.UseVisualStyleBackColor = true;
             // 
@@ -184,52 +187,66 @@ namespace tsuukan_v2.Form
             // panel2
             // 
             this.panel2.BackColor = System.Drawing.Color.White;
-            this.panel2.Controls.Add(this.labelBox52);
-            this.panel2.Controls.Add(this.labelBox51);
-            this.panel2.Controls.Add(this.labelBox50);
+            this.panel2.Controls.Add(this.最終出勤日);
+            this.panel2.Controls.Add(this.土曜日);
+            this.panel2.Controls.Add(this.祝日);
+            this.panel2.Controls.Add(this.平日);
             this.panel2.Controls.Add(this.panel3);
-            this.panel2.Location = new System.Drawing.Point(10, 90);
+            this.panel2.Location = new System.Drawing.Point(10, 83);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(491, 485);
+            this.panel2.Size = new System.Drawing.Size(491, 490);
             this.panel2.TabIndex = 10;
             // 
-            // labelBox52
+            // 最終出勤日
             // 
-            this.labelBox52.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(233)))), ((int)(((byte)(246)))), ((int)(((byte)(254)))));
-            this.labelBox52.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.labelBox52.Font = new System.Drawing.Font("ＭＳ ゴシック", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.labelBox52.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.labelBox52.Location = new System.Drawing.Point(341, 426);
-            this.labelBox52.Name = "labelBox52";
-            this.labelBox52.Size = new System.Drawing.Size(120, 35);
-            this.labelBox52.TabIndex = 3;
-            this.labelBox52.Text = "土曜日";
-            this.labelBox52.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.最終出勤日.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(248)))), ((int)(((byte)(214)))));
+            this.最終出勤日.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.最終出勤日.Font = new System.Drawing.Font("MS Gothic", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.最終出勤日.ForeColor = System.Drawing.Color.Black;
+            this.最終出勤日.Location = new System.Drawing.Point(362, 421);
+            this.最終出勤日.Name = "最終出勤日";
+            this.最終出勤日.Size = new System.Drawing.Size(100, 35);
+            this.最終出勤日.TabIndex = 4;
+            this.最終出勤日.Text = "最終出勤日";
+            this.最終出勤日.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // labelBox51
+            // 土曜日
             // 
-            this.labelBox51.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(227)))), ((int)(((byte)(226)))));
-            this.labelBox51.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.labelBox51.Font = new System.Drawing.Font("ＭＳ ゴシック", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.labelBox51.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(149)))), ((int)(((byte)(46)))), ((int)(((byte)(47)))));
-            this.labelBox51.Location = new System.Drawing.Point(184, 426);
-            this.labelBox51.Name = "labelBox51";
-            this.labelBox51.Size = new System.Drawing.Size(120, 35);
-            this.labelBox51.TabIndex = 2;
-            this.labelBox51.Text = "日/祝日";
-            this.labelBox51.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.土曜日.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(233)))), ((int)(((byte)(246)))), ((int)(((byte)(254)))));
+            this.土曜日.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.土曜日.Font = new System.Drawing.Font("MS Gothic", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.土曜日.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.土曜日.Location = new System.Drawing.Point(252, 421);
+            this.土曜日.Name = "土曜日";
+            this.土曜日.Size = new System.Drawing.Size(100, 35);
+            this.土曜日.TabIndex = 3;
+            this.土曜日.Text = "土曜日";
+            this.土曜日.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // labelBox50
+            // 祝日
             // 
-            this.labelBox50.BackColor = System.Drawing.Color.White;
-            this.labelBox50.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.labelBox50.Font = new System.Drawing.Font("ＭＳ ゴシック", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.labelBox50.Location = new System.Drawing.Point(27, 426);
-            this.labelBox50.Name = "labelBox50";
-            this.labelBox50.Size = new System.Drawing.Size(120, 35);
-            this.labelBox50.TabIndex = 1;
-            this.labelBox50.Text = "平日";
-            this.labelBox50.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.祝日.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(227)))), ((int)(((byte)(226)))));
+            this.祝日.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.祝日.Font = new System.Drawing.Font("MS Gothic", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.祝日.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(149)))), ((int)(((byte)(46)))), ((int)(((byte)(47)))));
+            this.祝日.Location = new System.Drawing.Point(142, 421);
+            this.祝日.Name = "祝日";
+            this.祝日.Size = new System.Drawing.Size(100, 35);
+            this.祝日.TabIndex = 2;
+            this.祝日.Text = "日/祝日";
+            this.祝日.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // 平日
+            // 
+            this.平日.BackColor = System.Drawing.Color.White;
+            this.平日.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.平日.Font = new System.Drawing.Font("MS Gothic", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.平日.Location = new System.Drawing.Point(32, 421);
+            this.平日.Name = "平日";
+            this.平日.Size = new System.Drawing.Size(100, 35);
+            this.平日.TabIndex = 1;
+            this.平日.Text = "平日";
+            this.平日.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // panel3
             // 
@@ -283,7 +300,7 @@ namespace tsuukan_v2.Form
             this.panel3.Controls.Add(this.lb_02);
             this.panel3.Controls.Add(this.lb_01);
             this.panel3.Controls.Add(this.lb_00);
-            this.panel3.Location = new System.Drawing.Point(27, 20);
+            this.panel3.Location = new System.Drawing.Point(35, 24);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(434, 384);
             this.panel3.TabIndex = 0;
@@ -292,8 +309,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_56.BackColor = System.Drawing.Color.White;
             this.lb_56.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_56.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold);
-            this.lb_56.Location = new System.Drawing.Point(371, 325);
+            this.lb_56.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold);
+            this.lb_56.Location = new System.Drawing.Point(363, 318);
             this.lb_56.Name = "lb_56";
             this.lb_56.Size = new System.Drawing.Size(62, 58);
             this.lb_56.TabIndex = 48;
@@ -303,8 +320,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_55.BackColor = System.Drawing.Color.White;
             this.lb_55.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_55.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold);
-            this.lb_55.Location = new System.Drawing.Point(309, 325);
+            this.lb_55.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold);
+            this.lb_55.Location = new System.Drawing.Point(303, 318);
             this.lb_55.Name = "lb_55";
             this.lb_55.Size = new System.Drawing.Size(62, 58);
             this.lb_55.TabIndex = 47;
@@ -314,8 +331,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_54.BackColor = System.Drawing.Color.White;
             this.lb_54.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_54.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold);
-            this.lb_54.Location = new System.Drawing.Point(248, 325);
+            this.lb_54.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold);
+            this.lb_54.Location = new System.Drawing.Point(243, 318);
             this.lb_54.Name = "lb_54";
             this.lb_54.Size = new System.Drawing.Size(62, 58);
             this.lb_54.TabIndex = 46;
@@ -325,8 +342,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_53.BackColor = System.Drawing.Color.White;
             this.lb_53.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_53.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold);
-            this.lb_53.Location = new System.Drawing.Point(186, 325);
+            this.lb_53.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold);
+            this.lb_53.Location = new System.Drawing.Point(183, 318);
             this.lb_53.Name = "lb_53";
             this.lb_53.Size = new System.Drawing.Size(62, 58);
             this.lb_53.TabIndex = 45;
@@ -336,8 +353,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_52.BackColor = System.Drawing.Color.White;
             this.lb_52.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_52.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold);
-            this.lb_52.Location = new System.Drawing.Point(124, 325);
+            this.lb_52.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold);
+            this.lb_52.Location = new System.Drawing.Point(122, 318);
             this.lb_52.Name = "lb_52";
             this.lb_52.Size = new System.Drawing.Size(62, 58);
             this.lb_52.TabIndex = 44;
@@ -347,8 +364,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_51.BackColor = System.Drawing.Color.White;
             this.lb_51.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_51.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold);
-            this.lb_51.Location = new System.Drawing.Point(63, 325);
+            this.lb_51.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold);
+            this.lb_51.Location = new System.Drawing.Point(62, 318);
             this.lb_51.Name = "lb_51";
             this.lb_51.Size = new System.Drawing.Size(62, 58);
             this.lb_51.TabIndex = 43;
@@ -358,9 +375,9 @@ namespace tsuukan_v2.Form
             // 
             this.lb_50.BackColor = System.Drawing.Color.White;
             this.lb_50.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_50.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_50.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.lb_50.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lb_50.Location = new System.Drawing.Point(1, 325);
+            this.lb_50.Location = new System.Drawing.Point(1, 318);
             this.lb_50.Name = "lb_50";
             this.lb_50.Size = new System.Drawing.Size(62, 58);
             this.lb_50.TabIndex = 42;
@@ -371,9 +388,9 @@ namespace tsuukan_v2.Form
             // 
             this.lb_46.BackColor = System.Drawing.Color.White;
             this.lb_46.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_46.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_46.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.lb_46.ForeColor = System.Drawing.Color.Black;
-            this.lb_46.Location = new System.Drawing.Point(371, 267);
+            this.lb_46.Location = new System.Drawing.Point(363, 261);
             this.lb_46.Name = "lb_46";
             this.lb_46.Size = new System.Drawing.Size(62, 58);
             this.lb_46.TabIndex = 41;
@@ -384,8 +401,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_45.BackColor = System.Drawing.Color.White;
             this.lb_45.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_45.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lb_45.Location = new System.Drawing.Point(309, 267);
+            this.lb_45.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_45.Location = new System.Drawing.Point(303, 261);
             this.lb_45.Name = "lb_45";
             this.lb_45.Size = new System.Drawing.Size(62, 58);
             this.lb_45.TabIndex = 40;
@@ -396,8 +413,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_44.BackColor = System.Drawing.Color.White;
             this.lb_44.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_44.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lb_44.Location = new System.Drawing.Point(248, 267);
+            this.lb_44.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_44.Location = new System.Drawing.Point(243, 261);
             this.lb_44.Name = "lb_44";
             this.lb_44.Size = new System.Drawing.Size(62, 58);
             this.lb_44.TabIndex = 39;
@@ -408,8 +425,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_43.BackColor = System.Drawing.Color.White;
             this.lb_43.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_43.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lb_43.Location = new System.Drawing.Point(186, 267);
+            this.lb_43.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_43.Location = new System.Drawing.Point(183, 261);
             this.lb_43.Name = "lb_43";
             this.lb_43.Size = new System.Drawing.Size(62, 58);
             this.lb_43.TabIndex = 38;
@@ -420,8 +437,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_42.BackColor = System.Drawing.Color.White;
             this.lb_42.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_42.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lb_42.Location = new System.Drawing.Point(124, 267);
+            this.lb_42.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_42.Location = new System.Drawing.Point(122, 261);
             this.lb_42.Name = "lb_42";
             this.lb_42.Size = new System.Drawing.Size(62, 58);
             this.lb_42.TabIndex = 37;
@@ -432,8 +449,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_41.BackColor = System.Drawing.Color.White;
             this.lb_41.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_41.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lb_41.Location = new System.Drawing.Point(63, 267);
+            this.lb_41.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_41.Location = new System.Drawing.Point(62, 261);
             this.lb_41.Name = "lb_41";
             this.lb_41.Size = new System.Drawing.Size(62, 58);
             this.lb_41.TabIndex = 36;
@@ -444,9 +461,9 @@ namespace tsuukan_v2.Form
             // 
             this.lb_40.BackColor = System.Drawing.Color.White;
             this.lb_40.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_40.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_40.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.lb_40.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lb_40.Location = new System.Drawing.Point(1, 267);
+            this.lb_40.Location = new System.Drawing.Point(1, 261);
             this.lb_40.Name = "lb_40";
             this.lb_40.Size = new System.Drawing.Size(62, 58);
             this.lb_40.TabIndex = 35;
@@ -457,9 +474,9 @@ namespace tsuukan_v2.Form
             // 
             this.lb_36.BackColor = System.Drawing.Color.White;
             this.lb_36.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_36.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_36.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.lb_36.ForeColor = System.Drawing.Color.Black;
-            this.lb_36.Location = new System.Drawing.Point(371, 209);
+            this.lb_36.Location = new System.Drawing.Point(363, 204);
             this.lb_36.Name = "lb_36";
             this.lb_36.Size = new System.Drawing.Size(62, 58);
             this.lb_36.TabIndex = 34;
@@ -470,8 +487,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_35.BackColor = System.Drawing.Color.White;
             this.lb_35.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_35.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lb_35.Location = new System.Drawing.Point(309, 209);
+            this.lb_35.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_35.Location = new System.Drawing.Point(303, 204);
             this.lb_35.Name = "lb_35";
             this.lb_35.Size = new System.Drawing.Size(62, 58);
             this.lb_35.TabIndex = 33;
@@ -482,8 +499,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_34.BackColor = System.Drawing.Color.White;
             this.lb_34.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_34.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lb_34.Location = new System.Drawing.Point(248, 209);
+            this.lb_34.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_34.Location = new System.Drawing.Point(243, 204);
             this.lb_34.Name = "lb_34";
             this.lb_34.Size = new System.Drawing.Size(62, 58);
             this.lb_34.TabIndex = 32;
@@ -494,8 +511,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_33.BackColor = System.Drawing.Color.White;
             this.lb_33.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_33.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lb_33.Location = new System.Drawing.Point(186, 209);
+            this.lb_33.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_33.Location = new System.Drawing.Point(183, 204);
             this.lb_33.Name = "lb_33";
             this.lb_33.Size = new System.Drawing.Size(62, 58);
             this.lb_33.TabIndex = 31;
@@ -506,8 +523,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_32.BackColor = System.Drawing.Color.White;
             this.lb_32.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_32.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lb_32.Location = new System.Drawing.Point(124, 209);
+            this.lb_32.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_32.Location = new System.Drawing.Point(122, 204);
             this.lb_32.Name = "lb_32";
             this.lb_32.Size = new System.Drawing.Size(62, 58);
             this.lb_32.TabIndex = 30;
@@ -518,8 +535,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_31.BackColor = System.Drawing.Color.White;
             this.lb_31.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_31.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lb_31.Location = new System.Drawing.Point(63, 209);
+            this.lb_31.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_31.Location = new System.Drawing.Point(62, 204);
             this.lb_31.Name = "lb_31";
             this.lb_31.Size = new System.Drawing.Size(62, 58);
             this.lb_31.TabIndex = 29;
@@ -530,9 +547,9 @@ namespace tsuukan_v2.Form
             // 
             this.lb_30.BackColor = System.Drawing.Color.White;
             this.lb_30.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_30.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_30.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.lb_30.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lb_30.Location = new System.Drawing.Point(1, 209);
+            this.lb_30.Location = new System.Drawing.Point(1, 204);
             this.lb_30.Name = "lb_30";
             this.lb_30.Size = new System.Drawing.Size(62, 58);
             this.lb_30.TabIndex = 28;
@@ -543,9 +560,9 @@ namespace tsuukan_v2.Form
             // 
             this.lb_26.BackColor = System.Drawing.Color.White;
             this.lb_26.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_26.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_26.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.lb_26.ForeColor = System.Drawing.Color.Black;
-            this.lb_26.Location = new System.Drawing.Point(371, 150);
+            this.lb_26.Location = new System.Drawing.Point(363, 147);
             this.lb_26.Name = "lb_26";
             this.lb_26.Size = new System.Drawing.Size(62, 58);
             this.lb_26.TabIndex = 27;
@@ -556,8 +573,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_25.BackColor = System.Drawing.Color.White;
             this.lb_25.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_25.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lb_25.Location = new System.Drawing.Point(309, 150);
+            this.lb_25.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_25.Location = new System.Drawing.Point(303, 147);
             this.lb_25.Name = "lb_25";
             this.lb_25.Size = new System.Drawing.Size(62, 58);
             this.lb_25.TabIndex = 26;
@@ -568,8 +585,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_24.BackColor = System.Drawing.Color.White;
             this.lb_24.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_24.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lb_24.Location = new System.Drawing.Point(248, 150);
+            this.lb_24.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_24.Location = new System.Drawing.Point(243, 147);
             this.lb_24.Name = "lb_24";
             this.lb_24.Size = new System.Drawing.Size(62, 58);
             this.lb_24.TabIndex = 25;
@@ -580,8 +597,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_23.BackColor = System.Drawing.Color.White;
             this.lb_23.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_23.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lb_23.Location = new System.Drawing.Point(186, 150);
+            this.lb_23.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_23.Location = new System.Drawing.Point(183, 147);
             this.lb_23.Name = "lb_23";
             this.lb_23.Size = new System.Drawing.Size(62, 58);
             this.lb_23.TabIndex = 24;
@@ -592,8 +609,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_22.BackColor = System.Drawing.Color.White;
             this.lb_22.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_22.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lb_22.Location = new System.Drawing.Point(124, 150);
+            this.lb_22.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_22.Location = new System.Drawing.Point(122, 147);
             this.lb_22.Name = "lb_22";
             this.lb_22.Size = new System.Drawing.Size(62, 58);
             this.lb_22.TabIndex = 23;
@@ -604,8 +621,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_21.BackColor = System.Drawing.Color.White;
             this.lb_21.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_21.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lb_21.Location = new System.Drawing.Point(63, 150);
+            this.lb_21.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_21.Location = new System.Drawing.Point(62, 147);
             this.lb_21.Name = "lb_21";
             this.lb_21.Size = new System.Drawing.Size(62, 58);
             this.lb_21.TabIndex = 22;
@@ -616,9 +633,9 @@ namespace tsuukan_v2.Form
             // 
             this.lb_20.BackColor = System.Drawing.Color.White;
             this.lb_20.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_20.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_20.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.lb_20.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lb_20.Location = new System.Drawing.Point(1, 150);
+            this.lb_20.Location = new System.Drawing.Point(1, 147);
             this.lb_20.Name = "lb_20";
             this.lb_20.Size = new System.Drawing.Size(62, 58);
             this.lb_20.TabIndex = 21;
@@ -629,9 +646,9 @@ namespace tsuukan_v2.Form
             // 
             this.lb_16.BackColor = System.Drawing.Color.White;
             this.lb_16.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_16.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_16.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.lb_16.ForeColor = System.Drawing.Color.Black;
-            this.lb_16.Location = new System.Drawing.Point(371, 92);
+            this.lb_16.Location = new System.Drawing.Point(363, 90);
             this.lb_16.Name = "lb_16";
             this.lb_16.Size = new System.Drawing.Size(62, 58);
             this.lb_16.TabIndex = 20;
@@ -642,8 +659,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_15.BackColor = System.Drawing.Color.White;
             this.lb_15.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_15.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lb_15.Location = new System.Drawing.Point(309, 92);
+            this.lb_15.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_15.Location = new System.Drawing.Point(303, 90);
             this.lb_15.Name = "lb_15";
             this.lb_15.Size = new System.Drawing.Size(62, 58);
             this.lb_15.TabIndex = 19;
@@ -654,8 +671,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_14.BackColor = System.Drawing.Color.White;
             this.lb_14.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_14.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lb_14.Location = new System.Drawing.Point(248, 92);
+            this.lb_14.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_14.Location = new System.Drawing.Point(243, 90);
             this.lb_14.Name = "lb_14";
             this.lb_14.Size = new System.Drawing.Size(62, 58);
             this.lb_14.TabIndex = 18;
@@ -666,8 +683,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_13.BackColor = System.Drawing.Color.White;
             this.lb_13.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_13.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lb_13.Location = new System.Drawing.Point(186, 92);
+            this.lb_13.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_13.Location = new System.Drawing.Point(183, 90);
             this.lb_13.Name = "lb_13";
             this.lb_13.Size = new System.Drawing.Size(62, 58);
             this.lb_13.TabIndex = 17;
@@ -678,8 +695,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_12.BackColor = System.Drawing.Color.White;
             this.lb_12.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_12.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lb_12.Location = new System.Drawing.Point(124, 92);
+            this.lb_12.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_12.Location = new System.Drawing.Point(122, 90);
             this.lb_12.Name = "lb_12";
             this.lb_12.Size = new System.Drawing.Size(62, 58);
             this.lb_12.TabIndex = 16;
@@ -690,8 +707,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_11.BackColor = System.Drawing.Color.White;
             this.lb_11.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_11.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lb_11.Location = new System.Drawing.Point(63, 92);
+            this.lb_11.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_11.Location = new System.Drawing.Point(62, 90);
             this.lb_11.Name = "lb_11";
             this.lb_11.Size = new System.Drawing.Size(62, 58);
             this.lb_11.TabIndex = 15;
@@ -702,9 +719,9 @@ namespace tsuukan_v2.Form
             // 
             this.lb_10.BackColor = System.Drawing.Color.White;
             this.lb_10.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_10.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_10.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.lb_10.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lb_10.Location = new System.Drawing.Point(1, 92);
+            this.lb_10.Location = new System.Drawing.Point(1, 90);
             this.lb_10.Name = "lb_10";
             this.lb_10.Size = new System.Drawing.Size(62, 58);
             this.lb_10.TabIndex = 14;
@@ -715,9 +732,9 @@ namespace tsuukan_v2.Form
             // 
             this.labelBox14.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(233)))), ((int)(((byte)(246)))), ((int)(((byte)(254)))));
             this.labelBox14.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.labelBox14.Font = new System.Drawing.Font("ＭＳ ゴシック", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.labelBox14.Font = new System.Drawing.Font("MS Gothic", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.labelBox14.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.labelBox14.Location = new System.Drawing.Point(371, 1);
+            this.labelBox14.Location = new System.Drawing.Point(363, 1);
             this.labelBox14.Name = "labelBox14";
             this.labelBox14.Size = new System.Drawing.Size(62, 33);
             this.labelBox14.TabIndex = 13;
@@ -726,10 +743,10 @@ namespace tsuukan_v2.Form
             // 
             // labelBox13
             // 
-            this.labelBox13.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(244)))), ((int)(((byte)(249)))));
+            this.labelBox13.BackColor = System.Drawing.Color.White;
             this.labelBox13.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.labelBox13.Font = new System.Drawing.Font("ＭＳ ゴシック", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.labelBox13.Location = new System.Drawing.Point(309, 1);
+            this.labelBox13.Font = new System.Drawing.Font("MS Gothic", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.labelBox13.Location = new System.Drawing.Point(303, 1);
             this.labelBox13.Name = "labelBox13";
             this.labelBox13.Size = new System.Drawing.Size(62, 33);
             this.labelBox13.TabIndex = 12;
@@ -738,10 +755,10 @@ namespace tsuukan_v2.Form
             // 
             // labelBox12
             // 
-            this.labelBox12.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(244)))), ((int)(((byte)(249)))));
+            this.labelBox12.BackColor = System.Drawing.Color.White;
             this.labelBox12.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.labelBox12.Font = new System.Drawing.Font("ＭＳ ゴシック", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.labelBox12.Location = new System.Drawing.Point(248, 1);
+            this.labelBox12.Font = new System.Drawing.Font("MS Gothic", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.labelBox12.Location = new System.Drawing.Point(243, 1);
             this.labelBox12.Name = "labelBox12";
             this.labelBox12.Size = new System.Drawing.Size(62, 33);
             this.labelBox12.TabIndex = 11;
@@ -750,10 +767,10 @@ namespace tsuukan_v2.Form
             // 
             // labelBox11
             // 
-            this.labelBox11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(244)))), ((int)(((byte)(249)))));
+            this.labelBox11.BackColor = System.Drawing.Color.White;
             this.labelBox11.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.labelBox11.Font = new System.Drawing.Font("ＭＳ ゴシック", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.labelBox11.Location = new System.Drawing.Point(186, 1);
+            this.labelBox11.Font = new System.Drawing.Font("MS Gothic", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.labelBox11.Location = new System.Drawing.Point(183, 1);
             this.labelBox11.Name = "labelBox11";
             this.labelBox11.Size = new System.Drawing.Size(62, 33);
             this.labelBox11.TabIndex = 10;
@@ -762,10 +779,10 @@ namespace tsuukan_v2.Form
             // 
             // labelBox10
             // 
-            this.labelBox10.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(244)))), ((int)(((byte)(249)))));
+            this.labelBox10.BackColor = System.Drawing.Color.White;
             this.labelBox10.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.labelBox10.Font = new System.Drawing.Font("ＭＳ ゴシック", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.labelBox10.Location = new System.Drawing.Point(124, 1);
+            this.labelBox10.Font = new System.Drawing.Font("MS Gothic", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.labelBox10.Location = new System.Drawing.Point(122, 1);
             this.labelBox10.Name = "labelBox10";
             this.labelBox10.Size = new System.Drawing.Size(62, 33);
             this.labelBox10.TabIndex = 9;
@@ -774,10 +791,10 @@ namespace tsuukan_v2.Form
             // 
             // labelBox9
             // 
-            this.labelBox9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(244)))), ((int)(((byte)(249)))));
+            this.labelBox9.BackColor = System.Drawing.Color.White;
             this.labelBox9.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.labelBox9.Font = new System.Drawing.Font("ＭＳ ゴシック", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.labelBox9.Location = new System.Drawing.Point(63, 1);
+            this.labelBox9.Font = new System.Drawing.Font("MS Gothic", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.labelBox9.Location = new System.Drawing.Point(62, 1);
             this.labelBox9.Name = "labelBox9";
             this.labelBox9.Size = new System.Drawing.Size(62, 33);
             this.labelBox9.TabIndex = 8;
@@ -789,7 +806,7 @@ namespace tsuukan_v2.Form
             this.labelBox8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(228)))), ((int)(((byte)(228)))));
             this.labelBox8.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.labelBox8.CausesValidation = false;
-            this.labelBox8.Font = new System.Drawing.Font("ＭＳ ゴシック", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.labelBox8.Font = new System.Drawing.Font("MS Gothic", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.labelBox8.ForeColor = System.Drawing.Color.Red;
             this.labelBox8.Location = new System.Drawing.Point(1, 1);
             this.labelBox8.Name = "labelBox8";
@@ -802,9 +819,9 @@ namespace tsuukan_v2.Form
             // 
             this.lb_06.BackColor = System.Drawing.Color.White;
             this.lb_06.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_06.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_06.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.lb_06.ForeColor = System.Drawing.Color.Black;
-            this.lb_06.Location = new System.Drawing.Point(371, 34);
+            this.lb_06.Location = new System.Drawing.Point(363, 33);
             this.lb_06.Name = "lb_06";
             this.lb_06.Size = new System.Drawing.Size(62, 58);
             this.lb_06.TabIndex = 6;
@@ -815,8 +832,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_05.BackColor = System.Drawing.Color.White;
             this.lb_05.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_05.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lb_05.Location = new System.Drawing.Point(309, 34);
+            this.lb_05.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.lb_05.Location = new System.Drawing.Point(303, 33);
             this.lb_05.Name = "lb_05";
             this.lb_05.Size = new System.Drawing.Size(62, 58);
             this.lb_05.TabIndex = 5;
@@ -827,8 +844,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_04.BackColor = System.Drawing.Color.White;
             this.lb_04.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_04.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold);
-            this.lb_04.Location = new System.Drawing.Point(248, 34);
+            this.lb_04.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold);
+            this.lb_04.Location = new System.Drawing.Point(243, 33);
             this.lb_04.Name = "lb_04";
             this.lb_04.Size = new System.Drawing.Size(62, 58);
             this.lb_04.TabIndex = 4;
@@ -838,8 +855,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_03.BackColor = System.Drawing.Color.White;
             this.lb_03.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_03.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold);
-            this.lb_03.Location = new System.Drawing.Point(186, 34);
+            this.lb_03.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold);
+            this.lb_03.Location = new System.Drawing.Point(183, 33);
             this.lb_03.Name = "lb_03";
             this.lb_03.Size = new System.Drawing.Size(62, 58);
             this.lb_03.TabIndex = 3;
@@ -849,8 +866,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_02.BackColor = System.Drawing.Color.White;
             this.lb_02.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_02.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold);
-            this.lb_02.Location = new System.Drawing.Point(124, 34);
+            this.lb_02.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold);
+            this.lb_02.Location = new System.Drawing.Point(122, 33);
             this.lb_02.Name = "lb_02";
             this.lb_02.Size = new System.Drawing.Size(62, 58);
             this.lb_02.TabIndex = 2;
@@ -860,8 +877,8 @@ namespace tsuukan_v2.Form
             // 
             this.lb_01.BackColor = System.Drawing.Color.White;
             this.lb_01.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_01.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold);
-            this.lb_01.Location = new System.Drawing.Point(63, 34);
+            this.lb_01.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold);
+            this.lb_01.Location = new System.Drawing.Point(62, 33);
             this.lb_01.Name = "lb_01";
             this.lb_01.Size = new System.Drawing.Size(62, 58);
             this.lb_01.TabIndex = 1;
@@ -871,9 +888,9 @@ namespace tsuukan_v2.Form
             // 
             this.lb_00.BackColor = System.Drawing.Color.White;
             this.lb_00.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lb_00.Font = new System.Drawing.Font("ＭＳ ゴシック", 20.25F, System.Drawing.FontStyle.Bold);
+            this.lb_00.Font = new System.Drawing.Font("MS Gothic", 20.25F, System.Drawing.FontStyle.Bold);
             this.lb_00.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(149)))), ((int)(((byte)(46)))), ((int)(((byte)(47)))));
-            this.lb_00.Location = new System.Drawing.Point(1, 34);
+            this.lb_00.Location = new System.Drawing.Point(1, 33);
             this.lb_00.Name = "lb_00";
             this.lb_00.Size = new System.Drawing.Size(62, 58);
             this.lb_00.TabIndex = 0;
@@ -895,7 +912,7 @@ namespace tsuukan_v2.Form
             this.nichishuku.Location = new System.Drawing.Point(11, 57);
             this.nichishuku.Name = "nichishuku";
             this.nichishuku.Size = new System.Drawing.Size(290, 405);
-            this.nichishuku.TabIndex = 7;
+            this.nichishuku.TabIndex = 2;
             this.nichishuku.Text = "";
             this.nichishuku.TextChanged += new System.EventHandler(this.richTextBox2_TextChanged);
             // 
@@ -903,46 +920,46 @@ namespace tsuukan_v2.Form
             // 
             this.labelBox53.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(227)))), ((int)(((byte)(226)))));
             this.labelBox53.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.labelBox53.Font = new System.Drawing.Font("ＭＳ ゴシック", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.labelBox53.Font = new System.Drawing.Font("MS Gothic", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.labelBox53.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(149)))), ((int)(((byte)(46)))), ((int)(((byte)(47)))));
             this.labelBox53.Location = new System.Drawing.Point(11, 10);
             this.labelBox53.Name = "labelBox53";
             this.labelBox53.Size = new System.Drawing.Size(290, 37);
             this.labelBox53.TabIndex = 3;
-            this.labelBox53.Text = "日/祝日";
+            this.labelBox53.Text = "祝日";
             this.labelBox53.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // panel5
             // 
             this.panel5.BackColor = System.Drawing.Color.White;
-            this.panel5.Controls.Add(this.doyobi);
+            this.panel5.Controls.Add(this.rtbLastWorkday);
             this.panel5.Controls.Add(this.labelBox54);
             this.panel5.Location = new System.Drawing.Point(831, 24);
             this.panel5.Name = "panel5";
             this.panel5.Size = new System.Drawing.Size(314, 475);
             this.panel5.TabIndex = 12;
             // 
-            // doyobi
+            // rtbLastWorkday
             // 
-            this.doyobi.Font = new System.Drawing.Font("MS UI Gothic", 12F);
-            this.doyobi.Location = new System.Drawing.Point(11, 57);
-            this.doyobi.Name = "doyobi";
-            this.doyobi.Size = new System.Drawing.Size(290, 405);
-            this.doyobi.TabIndex = 6;
-            this.doyobi.Text = "";
-            this.doyobi.TextChanged += new System.EventHandler(this.richTextBox1_TextChanged);
+            this.rtbLastWorkday.Font = new System.Drawing.Font("MS UI Gothic", 12F);
+            this.rtbLastWorkday.Location = new System.Drawing.Point(11, 57);
+            this.rtbLastWorkday.Name = "rtbLastWorkday";
+            this.rtbLastWorkday.Size = new System.Drawing.Size(290, 405);
+            this.rtbLastWorkday.TabIndex = 3;
+            this.rtbLastWorkday.Text = "";
+            this.rtbLastWorkday.TextChanged += new System.EventHandler(this.richTextBox1_TextChanged);
             // 
             // labelBox54
             // 
-            this.labelBox54.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(233)))), ((int)(((byte)(246)))), ((int)(((byte)(254)))));
+            this.labelBox54.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(248)))), ((int)(((byte)(214)))));
             this.labelBox54.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.labelBox54.Font = new System.Drawing.Font("ＭＳ ゴシック", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            this.labelBox54.Font = new System.Drawing.Font("MS Gothic", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.labelBox54.ForeColor = System.Drawing.Color.MidnightBlue;
             this.labelBox54.Location = new System.Drawing.Point(11, 10);
             this.labelBox54.Name = "labelBox54";
             this.labelBox54.Size = new System.Drawing.Size(290, 37);
             this.labelBox54.TabIndex = 5;
-            this.labelBox54.Text = "土曜日";
+            this.labelBox54.Text = "最終出勤日";
             this.labelBox54.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // panel7
@@ -950,7 +967,7 @@ namespace tsuukan_v2.Form
             this.panel7.BackColor = System.Drawing.Color.White;
             this.panel7.Controls.Add(this.label2);
             this.panel7.Controls.Add(this.baseButton1);
-            this.panel7.Location = new System.Drawing.Point(507, 508);
+            this.panel7.Location = new System.Drawing.Point(507, 506);
             this.panel7.Name = "panel7";
             this.panel7.Size = new System.Drawing.Size(638, 67);
             this.panel7.TabIndex = 13;
@@ -975,7 +992,7 @@ namespace tsuukan_v2.Form
             this.baseButton1.Location = new System.Drawing.Point(507, 12);
             this.baseButton1.Name = "baseButton1";
             this.baseButton1.Size = new System.Drawing.Size(119, 43);
-            this.baseButton1.TabIndex = 0;
+            this.baseButton1.TabIndex = 4;
             this.baseButton1.Text = "保存";
             this.baseButton1.UseVisualStyleBackColor = false;
             this.baseButton1.Click += new System.EventHandler(this.btnSave_Click);
@@ -1015,9 +1032,6 @@ namespace tsuukan_v2.Form
         private CtrlLib.MyControls.BaseButton btnNext;
         private CtrlLib.MyControls.BaseButton btnPrev;
         private System.Windows.Forms.Panel panel2;
-        private CtrlLib.MyControls.LabelBox labelBox52;
-        private CtrlLib.MyControls.LabelBox labelBox51;
-        private CtrlLib.MyControls.LabelBox labelBox50;
         private System.Windows.Forms.Panel panel3;
         private CtrlLib.MyControls.LabelBox lb_56;
         private CtrlLib.MyControls.LabelBox lb_55;
@@ -1072,10 +1086,14 @@ namespace tsuukan_v2.Form
         private System.Windows.Forms.RichTextBox nichishuku;
         private CtrlLib.MyControls.LabelBox labelBox53;
         private System.Windows.Forms.Panel panel5;
-        private System.Windows.Forms.RichTextBox doyobi;
+        private System.Windows.Forms.RichTextBox rtbLastWorkday;
         private CtrlLib.MyControls.LabelBox labelBox54;
         private System.Windows.Forms.Panel panel7;
         private CtrlLib.MyControls.BaseButton baseButton1;
         private CtrlLib.MyControls.Label label2;
+        private CtrlLib.MyControls.LabelBox 最終出勤日;
+        private CtrlLib.MyControls.LabelBox 土曜日;
+        private CtrlLib.MyControls.LabelBox 祝日;
+        private CtrlLib.MyControls.LabelBox 平日;
     }
 }
