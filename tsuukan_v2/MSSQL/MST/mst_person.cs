@@ -47,8 +47,7 @@ namespace tsuukan_v2.MSSQL.MST
         public static List<OBJ.mst_person> SELECT_ALL() => new OBJ.mst_person().SELECT_ALL();
 
 
-        public static List<OBJ.mst_person> GetPerson(
-            string tanto1, string tanto2)
+        public static List<OBJ.mst_person> GetPerson(string tanto1, string tanto2)
         {
             DateTime nowDt = DateTime.Now;
 
@@ -65,27 +64,28 @@ namespace tsuukan_v2.MSSQL.MST
             query.AppendLine("    WHERE jsk_date > @jsk_date ");
             query.AppendLine(") AS jsk ");
             query.AppendLine("    ON psn_ID = jsk.jsk_check_person ");
-            query.AppendLine("WHERE psn_ID <> @tanto1 ");
-            query.AppendLine("AND psn_ID <> @tanto2 ");
+            query.AppendLine("WHERE (@tanto1 IS NULL OR psn_ID <> @tanto1) ");
+            query.AppendLine("AND (@tanto2 IS NULL OR psn_ID <> @tanto2) ");
             query.AppendLine("GROUP BY psn_ID, psn_name ");
             query.AppendLine("ORDER BY cnt DESC, psn_ID ");
 
-            prm.Add(new SqlParameter(
-                "@jsk_date", System.Data.SqlDbType.VarChar)
+            prm.Add(new SqlParameter("@jsk_date", System.Data.SqlDbType.VarChar)
             {
                 Value = nowDt.AddMonths(-1).ToString("yyyy/MM/dd")
             });
 
-            prm.Add(new SqlParameter(
-                "@tanto1", System.Data.SqlDbType.VarChar)
+            prm.Add(new SqlParameter("@tanto1", System.Data.SqlDbType.VarChar)
             {
-                Value = tanto1
+                Value = string.IsNullOrEmpty(tanto1)
+                    ? (object)DBNull.Value
+                    : tanto1
             });
 
-            prm.Add(new SqlParameter(
-                "@tanto2", System.Data.SqlDbType.VarChar)
+            prm.Add(new SqlParameter("@tanto2", System.Data.SqlDbType.VarChar)
             {
-                Value = tanto2
+                Value = string.IsNullOrEmpty(tanto2)
+                    ? (object)DBNull.Value
+                    : tanto2
             });
 
             DataTable dt = SQLServer.Instance.ExecuteTable(
