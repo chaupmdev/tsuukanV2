@@ -33,11 +33,11 @@ namespace tsuukan_v2.Form
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.cb_tanto2 = new CtrlLib.MyControls.ucComboBox();
+            this.cb_tanto1 = new CtrlLib.MyControls.ucComboBox();
             this.txtDay = new CtrlLib.MyControls.BaseTextBox();
             this.btn_update = new CtrlLib.MyControls.BaseButton();
             this.txt_biko = new CtrlLib.MyControls.BaseTextBox();
-            this.txt_tanto2 = new CtrlLib.MyControls.BaseTextBox();
-            this.txt_tanto1 = new CtrlLib.MyControls.BaseTextBox();
             this.備考 = new CtrlLib.MyControls.Label();
             this.担当者2 = new CtrlLib.MyControls.Label();
             this.担当者1 = new CtrlLib.MyControls.Label();
@@ -60,8 +60,8 @@ namespace tsuukan_v2.Form
             this.btn_update2 = new CtrlLib.MyControls.BaseButton();
             this.btn_add = new CtrlLib.MyControls.BaseButton();
             this.panel8 = new System.Windows.Forms.Panel();
-            this.label12 = new CtrlLib.MyControls.Label();
             this.panel9 = new System.Windows.Forms.Panel();
+            this.label12 = new CtrlLib.MyControls.Label();
             this.panel10 = new System.Windows.Forms.Panel();
             this.dataGridView2 = new System.Windows.Forms.DataGridView();
             this.panel2.SuspendLayout();
@@ -80,11 +80,11 @@ namespace tsuukan_v2.Form
             // 
             this.panel2.BackColor = System.Drawing.Color.White;
             this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.panel2.Controls.Add(this.cb_tanto2);
+            this.panel2.Controls.Add(this.cb_tanto1);
             this.panel2.Controls.Add(this.txtDay);
             this.panel2.Controls.Add(this.btn_update);
             this.panel2.Controls.Add(this.txt_biko);
-            this.panel2.Controls.Add(this.txt_tanto2);
-            this.panel2.Controls.Add(this.txt_tanto1);
             this.panel2.Controls.Add(this.備考);
             this.panel2.Controls.Add(this.担当者2);
             this.panel2.Controls.Add(this.担当者1);
@@ -93,6 +93,38 @@ namespace tsuukan_v2.Form
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(560, 290);
             this.panel2.TabIndex = 9;
+            // 
+            // cb_tanto2
+            // 
+            this.cb_tanto2.Caption = null;
+            this.cb_tanto2.ComboWidth = 388;
+            this.cb_tanto2.CurrentIndex = 0;
+            this.cb_tanto2.DropDownHeight = 106;
+            this.cb_tanto2.DropDownWidth = 388;
+            this.cb_tanto2.LabelVisible = false;
+            this.cb_tanto2.Location = new System.Drawing.Point(127, 122);
+            this.cb_tanto2.MoveFlg = false;
+            this.cb_tanto2.Name = "cb_tanto2";
+            this.cb_tanto2.SelectedIndex = -1;
+            this.cb_tanto2.SelectedValue = "";
+            this.cb_tanto2.Size = new System.Drawing.Size(388, 21);
+            this.cb_tanto2.TabIndex = 27;
+            // 
+            // cb_tanto1
+            // 
+            this.cb_tanto1.Caption = null;
+            this.cb_tanto1.ComboWidth = 388;
+            this.cb_tanto1.CurrentIndex = 0;
+            this.cb_tanto1.DropDownHeight = 106;
+            this.cb_tanto1.DropDownWidth = 388;
+            this.cb_tanto1.LabelVisible = false;
+            this.cb_tanto1.Location = new System.Drawing.Point(127, 72);
+            this.cb_tanto1.MoveFlg = false;
+            this.cb_tanto1.Name = "cb_tanto1";
+            this.cb_tanto1.SelectedIndex = -1;
+            this.cb_tanto1.SelectedValue = "";
+            this.cb_tanto1.Size = new System.Drawing.Size(388, 21);
+            this.cb_tanto1.TabIndex = 26;
             // 
             // txtDay
             // 
@@ -129,28 +161,6 @@ namespace tsuukan_v2.Form
             this.txt_biko.PasteType = CtrlLib.MyControls.PasteTypes.RangeAndRemove;
             this.txt_biko.Size = new System.Drawing.Size(388, 31);
             this.txt_biko.TabIndex = 3;
-            // 
-            // txt_tanto2
-            // 
-            this.txt_tanto2.Caption = null;
-            this.txt_tanto2.Font = new System.Drawing.Font("MS UI Gothic", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.txt_tanto2.Location = new System.Drawing.Point(127, 118);
-            this.txt_tanto2.MaxLength = 6;
-            this.txt_tanto2.Name = "txt_tanto2";
-            this.txt_tanto2.PasteType = CtrlLib.MyControls.PasteTypes.RangeAndRemove;
-            this.txt_tanto2.Size = new System.Drawing.Size(388, 31);
-            this.txt_tanto2.TabIndex = 2;
-            // 
-            // txt_tanto1
-            // 
-            this.txt_tanto1.Caption = null;
-            this.txt_tanto1.Font = new System.Drawing.Font("MS UI Gothic", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.txt_tanto1.Location = new System.Drawing.Point(127, 68);
-            this.txt_tanto1.MaxLength = 6;
-            this.txt_tanto1.Name = "txt_tanto1";
-            this.txt_tanto1.PasteType = CtrlLib.MyControls.PasteTypes.RangeAndRemove;
-            this.txt_tanto1.Size = new System.Drawing.Size(388, 31);
-            this.txt_tanto1.TabIndex = 1;
             // 
             // 備考
             // 
@@ -313,6 +323,7 @@ namespace tsuukan_v2.Form
             this.txt_tantoid.Caption = null;
             this.txt_tantoid.Font = new System.Drawing.Font("MS UI Gothic", 15.75F, System.Drawing.FontStyle.Bold);
             this.txt_tantoid.Location = new System.Drawing.Point(156, 17);
+            this.txt_tantoid.MaxLength = 6;
             this.txt_tantoid.Name = "txt_tantoid";
             this.txt_tantoid.PasteType = CtrlLib.MyControls.PasteTypes.RangeAndRemove;
             this.txt_tantoid.Size = new System.Drawing.Size(381, 32);
@@ -434,6 +445,15 @@ namespace tsuukan_v2.Form
             this.panel8.Size = new System.Drawing.Size(578, 35);
             this.panel8.TabIndex = 13;
             // 
+            // panel9
+            // 
+            this.panel9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(251)))));
+            this.panel9.Controls.Add(this.label12);
+            this.panel9.Location = new System.Drawing.Point(0, 0);
+            this.panel9.Name = "panel9";
+            this.panel9.Size = new System.Drawing.Size(576, 30);
+            this.panel9.TabIndex = 0;
+            // 
             // label12
             // 
             this.label12.AutoSize = true;
@@ -444,15 +464,6 @@ namespace tsuukan_v2.Form
             this.label12.Size = new System.Drawing.Size(78, 21);
             this.label12.TabIndex = 32;
             this.label12.Text = "社員マスタ";
-            // 
-            // panel9
-            // 
-            this.panel9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(251)))));
-            this.panel9.Controls.Add(this.label12);
-            this.panel9.Location = new System.Drawing.Point(0, 0);
-            this.panel9.Name = "panel9";
-            this.panel9.Size = new System.Drawing.Size(576, 30);
-            this.panel9.TabIndex = 0;
             // 
             // panel10
             // 
@@ -517,8 +528,6 @@ namespace tsuukan_v2.Form
         private System.Windows.Forms.Panel panel2;
         private CtrlLib.MyControls.BaseButton btn_update;
         private CtrlLib.MyControls.BaseTextBox txt_biko;
-        private CtrlLib.MyControls.BaseTextBox txt_tanto2;
-        private CtrlLib.MyControls.BaseTextBox txt_tanto1;
         private CtrlLib.MyControls.Label 備考;
         private CtrlLib.MyControls.Label 担当者2;
         private CtrlLib.MyControls.Label 担当者1;
@@ -546,5 +555,7 @@ namespace tsuukan_v2.Form
         private CtrlLib.MyControls.Label label12;
         private System.Windows.Forms.Panel panel10;
         private System.Windows.Forms.DataGridView dataGridView2;
+        private CtrlLib.MyControls.ucComboBox cb_tanto1;
+        private CtrlLib.MyControls.ucComboBox cb_tanto2;
     }
 }

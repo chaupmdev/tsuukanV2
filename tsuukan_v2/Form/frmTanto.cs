@@ -18,7 +18,6 @@ namespace tsuukan_v2.Form
 
         private string _selectedOriginalDay = null;
         private bool _isBindingGrid = false;
-        private bool _isSanitizingTanto = false;
         private string _selectedOriginalId2 = null;
         private bool _isBindingGrid2 = false;
         private bool _isSanitizingId2 = false;
@@ -27,29 +26,41 @@ namespace tsuukan_v2.Form
         {
             InitializeComponent();
 
-            ConfigureHalfWidthDigitsOnly(txt_tanto1);
-            ConfigureHalfWidthDigitsOnly(txt_tanto2);
-
             dataGridView1.DefaultCellStyle.Font = new Font("Yu Gothic UI", 12);
             dataGridView2.DefaultCellStyle.Font = new Font("Yu Gothic UI", 12);
 
             txt_tantoid.KeyPress += txt_tantoid_KeyPress;
             txt_tantoid.TextChanged += txt_tantoid_TextChanged;
             txt_tantoid.ImeMode = ImeMode.Disable;
+            txt_tantoid.MaxLength = 6;
         }
 
         private void frmtanto_Load(object sender, EventArgs e)
         {
+            LoadTantoCombo();
             LoadTantoGrid();
             LoadPersonGrid();
         }
 
-        private void ConfigureHalfWidthDigitsOnly(TextBox tb)
+        // mst_person の担当者一覧を ucComboBox に設定する
+        private void LoadTantoCombo()
         {
-            if (tb == null) return;
-            tb.ImeMode = ImeMode.Disable;
-            tb.KeyPress += HalfWidthDigits_KeyPress;
-            tb.TextChanged += HalfWidthDigits_TextChanged;
+            var people = MST.mst_person.SELECT_ALL() ?? new List<OBJ.mst_person>();
+
+            cb_tanto1.Clear();
+            cb_tanto2.Clear();
+
+            foreach (var person in people.OrderBy(x => x.psn_ID))
+            {
+                string id = Convert.ToString(person.psn_ID);
+                string name = Convert.ToString(person.psn_name);
+
+                cb_tanto1.AddItem(name, id);
+                cb_tanto2.AddItem(name, id);
+            }
+
+            cb_tanto1.SelectedIndex = -1;
+            cb_tanto2.SelectedIndex = -1;
         }
 
         private static bool IsHalfWidthDigitsOnly(string value)
@@ -58,40 +69,119 @@ namespace tsuukan_v2.Form
             return value.All(c => c >= '0' && c <= '9');
         }
 
-        private void HalfWidthDigits_KeyPress(object sender, KeyPressEventArgs e)
+        // 社員番号が社員マスタに存在するか確認する
+        private bool IsPersonExists(string personId)
         {
-            if (char.IsControl(e.KeyChar)) return;
+            if (string.IsNullOrWhiteSpace(personId))
+                return false;
 
-            if (e.KeyChar < '0' || e.KeyChar > '9')
-            {
-                e.Handled = true;
-            }
+            var people = MST.mst_person.SELECT_ALL() ?? new List<OBJ.mst_person>();
+
+            return people.Any(x =>
+                string.Equals(Convert.ToString(x.psn_ID).Trim(),
+                              personId.Trim(),
+                              StringComparison.Ordinal));
         }
 
-        private void HalfWidthDigits_TextChanged(object sender, EventArgs e)
+        // 社員番号が担当マスタで使用されているか確認する
+        private bool IsPersonUsedInTanto(string personId)
         {
-            if (_isBindingGrid || _isSanitizingTanto) return;
+            if (string.IsNullOrWhiteSpace(personId))
+                return false;
 
-            var tb = sender as TextBox;
-            if (tb == null) return;
+            var tantoRows = MST.mst_tanto.SELECT_ALL() ?? new List<OBJ.mst_tanto>();
 
-            string current = tb.Text;
-            string filtered = new string(current.Where(c => c >= '0' && c <= '9').ToArray());
-
-            if (current != filtered)
+            return tantoRows.Any(x =>
+                string.Equals(Convert.ToString(x.tnt_tanto1).Trim(),
+                              personId.Trim(),
+                              StringComparison.Ordinal)
+                ||
+                string.Equals(Convert.ToString(x.tnt_tanto2).Trim(),
+                              personId.Trim(),
+                              StringComparison.Ordinal));
+        }
+        // 今週の担当マスタに既に登録されている社員を確認する
+        private bool ConfirmWeeklyDuplicate(OBJ.mst_tanto data, string excludeDay)
+        {
+            var personIds = new[]
             {
-                _isSanitizingTanto = true;
-                try
+        data.tnt_tanto1,
+        data.tnt_tanto2
+    }
+            .Where(id => !string.IsNullOrWhiteSpace(id))
+            .Select(id => id.Trim())
+            .Distinct(StringComparer.Ordinal)
+            .ToList();
+
+            if (personIds.Count == 0)
+                return true;
+
+            int excludeDayCode = GetDayCode(excludeDay);
+
+            var tantoRows = MST.mst_tanto.SELECT_ALL()
+                ?? new List<OBJ.mst_tanto>();
+
+            var duplicateIds = new HashSet<string>(StringComparer.Ordinal);
+
+            foreach (var row in tantoRows)
+            {
+                int rowDayCode = GetDayCode(row.tnt_dayOfWeek);
+
+                // 更新対象の曜日は重複チェックから除外する
+                if (rowDayCode == excludeDayCode)
+                    continue;
+
+                string id1 = Convert.ToString(row.tnt_tanto1)?.Trim();
+                string id2 = Convert.ToString(row.tnt_tanto2)?.Trim();
+
+                foreach (string personId in personIds)
                 {
-                    int selStart = tb.SelectionStart;
-                    tb.Text = filtered;
-                    tb.SelectionStart = Math.Min(selStart, filtered.Length);
-                }
-                finally
-                {
-                    _isSanitizingTanto = false;
+                    if (personId == id1 || personId == id2)
+                    {
+                        duplicateIds.Add(personId);
+                    }
                 }
             }
+
+            if (duplicateIds.Count == 0)
+                return true;
+
+            var people = MST.mst_person.SELECT_ALL()
+                ?? new List<OBJ.mst_person>();
+
+            var duplicateNames = duplicateIds.Select(id =>
+            {
+                var person = people.FirstOrDefault(x =>
+                    string.Equals(
+                        Convert.ToString(x.psn_ID)?.Trim(),
+                        id,
+                        StringComparison.Ordinal));
+
+                string name = person == null
+                    ? id
+                    : Convert.ToString(person.psn_name);
+
+                return name + "（" + id + "）";
+            });
+
+            string message =
+                "以下の社員は今週の担当マスタに既に登録されています。\n\n"
+                + string.Join("\n", duplicateNames)
+                + "\n\nそれでも変更しますか？";
+
+            return MessageBox.Show(
+                message,
+                "重複確認",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            ) == DialogResult.Yes;
+        }
+
+        private static bool IsSixDigitId(string value)
+        {
+            return !string.IsNullOrEmpty(value)
+                && value.Length == 6
+                && IsHalfWidthDigitsOnly(value);
         }
 
         private int GetDayCode(string text)
@@ -175,8 +265,19 @@ namespace tsuukan_v2.Form
                 txtDay.Text = GetDayName(code);
             }
 
-            txt_tanto1.Text = r.Cells["tnt_tanto1"]?.Value?.ToString() ?? "";
-            txt_tanto2.Text = r.Cells["tnt_tanto2"]?.Value?.ToString() ?? "";
+            string tanto1 = r.Cells["tnt_tanto1"]?.Value?.ToString() ?? "";
+            string tanto2 = r.Cells["tnt_tanto2"]?.Value?.ToString() ?? "";
+
+            // 空の値の場合は未選択にする
+            if (!string.IsNullOrEmpty(tanto1) && IsPersonExists(tanto1))
+                cb_tanto1.SelectedValue = tanto1;
+            else
+                cb_tanto1.SelectedIndex = -1;
+
+            if (!string.IsNullOrEmpty(tanto2) && IsPersonExists(tanto2))
+                cb_tanto2.SelectedValue = tanto2;
+            else
+                cb_tanto2.SelectedIndex = -1;
             txt_biko.Text = r.Cells["tnt_biko"]?.Value?.ToString() ?? "";
         }
 
@@ -191,21 +292,24 @@ namespace tsuukan_v2.Form
                 return false;
             }
 
-            string tanto1 = txt_tanto1.Text.Trim();
-            string tanto2 = txt_tanto2.Text.Trim();
+            string tanto1 = cb_tanto1.SelectedValue;
+            string tanto2 = cb_tanto2.SelectedValue;
             string biko = txt_biko.Text.Trim();
 
-            if (!string.IsNullOrEmpty(tanto1) && !IsHalfWidthDigitsOnly(tanto1))
+            // 選択後に社員マスタから削除されていないか、保存直前に再確認する
+            if (!string.IsNullOrEmpty(tanto1) && !IsPersonExists(tanto1))
             {
-                ShowWarning("担当者1は半角数字のみで入力してください（全角数字・文字不可）。", "入力エラー");
-                txt_tanto1.Focus();
+                ShowWarning("担当者1に選択した社員は社員マスタに存在しません。再選択してください。",
+                    "社員確認エラー");
+                LoadTantoCombo();
                 return false;
             }
 
-            if (!string.IsNullOrEmpty(tanto2) && !IsHalfWidthDigitsOnly(tanto2))
+            if (!string.IsNullOrEmpty(tanto2) && !IsPersonExists(tanto2))
             {
-                ShowWarning("担当者2は半角数字のみで入力してください（全角数字・文字不可）。", "入力エラー");
-                txt_tanto2.Focus();
+                ShowWarning("担当者2に選択した社員は社員マスタに存在しません。再選択してください。",
+                    "社員確認エラー");
+                LoadTantoCombo();
                 return false;
             }
 
@@ -233,57 +337,79 @@ namespace tsuukan_v2.Form
             MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-       
 
-        private void btn_update_Click(object sender, EventArgs e)
+
+private void btn_update_Click(object sender, EventArgs e)
+{
+    if (!TryBuildTanto(out var data))
+        return;
+
+    string oldDay = !string.IsNullOrEmpty(_selectedOriginalDay)
+        ? _selectedOriginalDay
+        : data.tnt_dayOfWeek;
+
+    string newDay = data.tnt_dayOfWeek;
+
+    bool isChangingDay = !string.Equals(
+        oldDay,
+        newDay,
+        StringComparison.Ordinal);
+
+    try
+    {
+        if (!MST.mst_tanto.ExistsById(oldDay))
         {
-            if (!TryBuildTanto(out var data)) return;
-
-            string oldDay = !string.IsNullOrEmpty(_selectedOriginalDay)
-                ? _selectedOriginalDay
-                : data.tnt_dayOfWeek;
-            string newDay = data.tnt_dayOfWeek;
-            bool isChangingDay = !string.Equals(oldDay, newDay, StringComparison.Ordinal);
-
-            try
-            {
-                if (!MST.mst_tanto.ExistsById(oldDay))
-                {
-                    ShowWarning("該当するデータが見つかりません。", "エラー");
-                    return;
-                }
-
-                if (isChangingDay && MST.mst_tanto.ExistsById(newDay))
-                {
-                    ShowWarning(data.tnt_youbi + " はすでに登録されているため変更できません。", "重複エラー");
-                    return;
-                }
-
-                string confirmMsg = isChangingDay
-                    ? GetDayName(GetDayCode(oldDay)) + " を " + data.tnt_youbi + " に変更して更新しますか？"
-                    : data.tnt_youbi + " のデータを更新しますか？";
-
-                if (MessageBox.Show(confirmMsg, "更新確認",
-                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
-                    return;
-
-                int affected = isChangingDay
-                    ? MST.mst_tanto.UpdateTantoWithDay(oldDay, data)
-                    : MST.mst_tanto.UpdateTanto(data);
-
-                if (affected <= 0)
-                {
-                    ShowWarning("更新に失敗しました。", "エラー");
-                    return;
-                }
-
-                FinishSave("データを更新しました。", "更新完了", newDay);
-            }
-            catch (Exception ex)
-            {
-                ShowError("更新エラー：\n" + ex.Message);
-            }
+            ShowWarning("該当するデータが見つかりません。", "エラー");
+            return;
         }
+
+        // 変更先の曜日が既に登録されているか確認する
+        if (isChangingDay && MST.mst_tanto.ExistsById(newDay))
+        {
+            ShowWarning(
+                data.tnt_youbi + " はすでに登録されているため変更できません。",
+                "重複エラー");
+            return;
+        }
+
+        // 今週の他の曜日に同じ社員が登録されているか確認する
+        if (!ConfirmWeeklyDuplicate(data, oldDay))
+            return;
+
+        string confirmMsg = isChangingDay
+            ? GetDayName(GetDayCode(oldDay))
+                + " を " + data.tnt_youbi + " に変更して更新しますか？"
+            : data.tnt_youbi + " のデータを更新しますか？";
+
+        if (MessageBox.Show(
+            confirmMsg,
+            "更新確認",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question) != DialogResult.Yes)
+        {
+            return;
+        }
+
+        int affected = isChangingDay
+            ? MST.mst_tanto.UpdateTantoWithDay(oldDay, data)
+            : MST.mst_tanto.UpdateTanto(data);
+
+        if (affected <= 0)
+        {
+            ShowWarning("更新に失敗しました。", "エラー");
+            return;
+        }
+
+        FinishSave(
+            "データを更新しました。",
+            "更新完了",
+            newDay);
+    }
+    catch (Exception ex)
+    {
+        ShowError("更新エラー：\n" + ex.Message);
+    }
+}
 
         private void dataGridView1_SelectionChanged(object sender, EventArgs e)
         {
@@ -350,6 +476,15 @@ namespace tsuukan_v2.Form
                 dataGridView2.AutoGenerateColumns = true;
                 dataGridView2.DataSource = rows;
 
+                if (dataGridView2.Columns.Contains("psn_ID"))
+                    dataGridView2.Columns["psn_ID"].HeaderText = "社員番号";
+                if (dataGridView2.Columns.Contains("psn_name"))
+                    dataGridView2.Columns["psn_name"].HeaderText = "社員名";
+                if (dataGridView2.Columns.Contains("psn_score"))
+                    dataGridView2.Columns["psn_score"].HeaderText = "スコア";
+                if (dataGridView2.Columns.Contains("psn_biko"))
+                    dataGridView2.Columns["psn_biko"].HeaderText = "備考";
+
                 if (!string.IsNullOrEmpty(selectId))
                 {
                     foreach (DataGridViewRow row in dataGridView2.Rows)
@@ -380,11 +515,18 @@ namespace tsuukan_v2.Form
                 _isBindingGrid2 = false;
             }
         }
-        private bool TryBuildPerson(out OBJ.mst_person data)
+        private bool TryBuildPerson(
+            out OBJ.mst_person data,
+            string idOverride = null,
+            bool requireSixDigitId = false)
         {
             data = null;
 
-            string id = txt_tantoid.Text.Trim();
+            // 更新時は画面の入力値ではなく、選択行の社員番号を使用する
+            string id = string.IsNullOrEmpty(idOverride)
+                ? txt_tantoid.Text.Trim()
+                : idOverride.Trim();
+
             string name = txt_tantomei.Text.Trim();
             string scoreText = txt_score.Text.Trim();
             string biko = txt_biko2.Text.Trim();
@@ -398,7 +540,15 @@ namespace tsuukan_v2.Form
 
             if (!IsHalfWidthDigitsOnly(id))
             {
-                MessageBox.Show("IDは半角数字のみで入力してください（全角数字・文字不可）。", "入力エラー",
+                MessageBox.Show("社員番号は半角数字のみで入力してください。", "入力エラー",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txt_tantoid.Focus();
+                return false;
+            }
+
+            if (requireSixDigitId && !IsSixDigitId(id))
+            {
+                MessageBox.Show("社員番号は半角数字6桁で入力してください。", "入力エラー",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txt_tantoid.Focus();
                 return false;
@@ -433,32 +583,65 @@ namespace tsuukan_v2.Form
 
         private void btn_add_Click(object sender, EventArgs e)
         {
-            if (!TryBuildPerson(out var data)) return;
+            // 社員番号が半角数字6桁か確認する
+            string id = txt_tantoid.Text.Trim();
+
+            if (!IsSixDigitId(id))
+            {
+                MessageBox.Show(
+                    "社員番号は半角数字6桁で入力してください。",
+                    "入力エラー",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                txt_tantoid.Focus();
+                return;
+            }
+
+            // 必須項目・入力内容を確認する
+            if (!TryBuildPerson(out var data, id, false))
+                return;
 
             try
             {
+                // 社員番号の重複チェック
                 if (MST.mst_person.ExistsById(data.psn_ID))
                 {
-                    MessageBox.Show("このIDはすでに登録されています。", "重複エラー",
-                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(
+                        "このIDはすでに登録されています。",
+                        "重複エラー",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
                     return;
                 }
 
+                // 社員マスタに登録
                 if (MST.mst_person.InsertPerson(data) <= 0)
                 {
-                    MessageBox.Show("登録に失敗しました。", "エラー",
-                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(
+                        "登録に失敗しました。",
+                        "エラー",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
                     return;
                 }
 
                 LoadPersonGrid(data.psn_ID);
-                MessageBox.Show("データを登録しました。", "登録完了",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                LoadTantoCombo();
+
+                MessageBox.Show(
+                    "データを登録しました。",
+                    "登録完了",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("登録エラー：\n" + ex.Message, "エラー",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(
+                    "登録エラー：\n" + ex.Message,
+                    "エラー",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
 
@@ -481,7 +664,24 @@ namespace tsuukan_v2.Form
 
             try
             {
-                if (!MST.mst_person.ExistsById(id) || MST.mst_person.DeletePerson(id) <= 0)
+                if (!MST.mst_person.ExistsById(id))
+                {
+                    MessageBox.Show("該当する社員が社員マスタに見つかりません。", "エラー",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (IsPersonUsedInTanto(id))
+                {
+                    MessageBox.Show(
+                        "この社員は担当マスタで使用されているため削除できません。",
+                        "削除エラー",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (MST.mst_person.DeletePerson(id) <= 0)
                 {
                     MessageBox.Show("該当するデータが見つかりません。", "エラー",
                         MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -489,6 +689,7 @@ namespace tsuukan_v2.Form
                 }
 
                 LoadPersonGrid();
+                LoadTantoCombo();
                 ClearInputs();
                 MessageBox.Show("データを削除しました。", "削除完了",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -517,27 +718,47 @@ namespace tsuukan_v2.Form
 
         private void btn_update2_Click(object sender, EventArgs e)
         {
-            if (!TryBuildPerson(out var data)) return;
+            if (string.IsNullOrEmpty(_selectedOriginalId2))
+            {
+                MessageBox.Show("更新する社員を一覧から選択してください。", "入力エラー",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
-            string oldId = !string.IsNullOrEmpty(_selectedOriginalId2)
-                ? _selectedOriginalId2
-                : data.psn_ID;
+            string oldId = _selectedOriginalId2;
+
+            // 選択した社員が社員マスタに存在するか確認する
+            if (!MST.mst_person.ExistsById(oldId))
+            {
+                MessageBox.Show("選択した社員は社員マスタに存在しません。再読み込みしてください。",
+                    "更新エラー", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                LoadPersonGrid();
+                LoadTantoCombo();
+                ClearInputs();
+                return;
+            }
+
+            // 画面に入力された社員番号を取得する
+            if (!TryBuildPerson(out var data, null, false))
+                return;
+
             string newId = data.psn_ID;
-            bool isChangingId = !string.Equals(oldId, newId, StringComparison.Ordinal);
+
+            bool isChangingId = !string.Equals(
+                oldId,
+                newId,
+                StringComparison.Ordinal);
 
             try
             {
-                if (!MST.mst_person.ExistsById(oldId))
-                {
-                    MessageBox.Show("該当するデータが見つかりません。", "エラー",
-                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
+                // 変更先の社員番号が既に登録されているか確認する
                 if (isChangingId && MST.mst_person.ExistsById(newId))
                 {
-                    MessageBox.Show("ID：" + newId + " はすでに登録されているため変更できません。", "重複エラー",
-                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(
+                        "ID：" + newId + " はすでに登録されているため変更できません。",
+                        "重複エラー",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
                     return;
                 }
 
@@ -545,10 +766,14 @@ namespace tsuukan_v2.Form
                     ? "ID：" + oldId + " を " + newId + " に変更して更新しますか？"
                     : "ID：" + newId + " のデータを更新しますか？";
 
-                if (MessageBox.Show(confirmMsg, "更新確認",
-                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                if (MessageBox.Show(
+                    confirmMsg,
+                    "更新確認",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question) != DialogResult.Yes)
                     return;
 
+                // IDが変更された場合と変更されていない場合で処理を分ける
                 int affected = isChangingId
                     ? MST.mst_person.UpdatePersonWithId(oldId, data)
                     : MST.mst_person.UpdatePerson(data);
@@ -560,6 +785,11 @@ namespace tsuukan_v2.Form
                     return;
                 }
 
+                LoadPersonGrid(newId);
+                LoadTantoCombo();
+
+                MessageBox.Show("データを更新しました。", "更新完了",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
