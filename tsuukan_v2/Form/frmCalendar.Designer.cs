@@ -139,7 +139,7 @@ namespace tsuukan_v2.Form
             this.lb_month.Caption = null;
             this.lb_month.Enabled = false;
             this.lb_month.Font = new System.Drawing.Font("Yu Gothic UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lb_month.Location = new System.Drawing.Point(164, 10);
+            this.lb_month.Location = new System.Drawing.Point(173, 10);
             this.lb_month.Name = "lb_month";
             this.lb_month.Size = new System.Drawing.Size(84, 37);
             this.lb_month.TabIndex = 3;
@@ -152,7 +152,7 @@ namespace tsuukan_v2.Form
             this.lb_year.Caption = null;
             this.lb_year.Enabled = false;
             this.lb_year.Font = new System.Drawing.Font("Yu Gothic UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lb_year.Location = new System.Drawing.Point(68, 10);
+            this.lb_year.Location = new System.Drawing.Point(77, 10);
             this.lb_year.Name = "lb_year";
             this.lb_year.Size = new System.Drawing.Size(87, 37);
             this.lb_year.TabIndex = 2;
@@ -164,7 +164,7 @@ namespace tsuukan_v2.Form
             // 
             this.btnNext.Caption = null;
             this.btnNext.Font = new System.Drawing.Font("MS UI Gothic", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.btnNext.Location = new System.Drawing.Point(257, 10);
+            this.btnNext.Location = new System.Drawing.Point(266, 10);
             this.btnNext.Name = "btnNext";
             this.btnNext.Size = new System.Drawing.Size(34, 37);
             this.btnNext.TabIndex = 1;
@@ -176,7 +176,7 @@ namespace tsuukan_v2.Form
             // 
             this.btnPrev.Caption = null;
             this.btnPrev.Font = new System.Drawing.Font("MS UI Gothic", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.btnPrev.Location = new System.Drawing.Point(25, 10);
+            this.btnPrev.Location = new System.Drawing.Point(34, 10);
             this.btnPrev.Name = "btnPrev";
             this.btnPrev.Size = new System.Drawing.Size(34, 37);
             this.btnPrev.TabIndex = 0;
@@ -216,7 +216,7 @@ namespace tsuukan_v2.Form
             this.土曜日.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.土曜日.Font = new System.Drawing.Font("MS Gothic", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.土曜日.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.土曜日.Location = new System.Drawing.Point(252, 421);
+            this.土曜日.Location = new System.Drawing.Point(253, 421);
             this.土曜日.Name = "土曜日";
             this.土曜日.Size = new System.Drawing.Size(100, 35);
             this.土曜日.TabIndex = 3;
@@ -229,7 +229,7 @@ namespace tsuukan_v2.Form
             this.祝日.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.祝日.Font = new System.Drawing.Font("MS Gothic", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.祝日.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(149)))), ((int)(((byte)(46)))), ((int)(((byte)(47)))));
-            this.祝日.Location = new System.Drawing.Point(142, 421);
+            this.祝日.Location = new System.Drawing.Point(144, 421);
             this.祝日.Name = "祝日";
             this.祝日.Size = new System.Drawing.Size(100, 35);
             this.祝日.TabIndex = 2;
@@ -241,7 +241,7 @@ namespace tsuukan_v2.Form
             this.平日.BackColor = System.Drawing.Color.White;
             this.平日.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.平日.Font = new System.Drawing.Font("MS Gothic", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.平日.Location = new System.Drawing.Point(32, 421);
+            this.平日.Location = new System.Drawing.Point(35, 421);
             this.平日.Name = "平日";
             this.平日.Size = new System.Drawing.Size(100, 35);
             this.平日.TabIndex = 1;
