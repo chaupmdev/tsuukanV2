@@ -250,7 +250,7 @@ namespace tsuukan_v2.Form
             // 
             // panel3
             // 
-            this.panel3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(249)))), ((int)(((byte)(251)))));
+            this.panel3.BackColor = System.Drawing.Color.White;
             this.panel3.Controls.Add(this.lb_56);
             this.panel3.Controls.Add(this.lb_55);
             this.panel3.Controls.Add(this.lb_54);
