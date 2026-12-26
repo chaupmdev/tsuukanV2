@@ -188,13 +188,21 @@ namespace tsuukan_v2.Forms
             tanto1 = tanto.tnt_tanto1;
             tanto2 = tanto.tnt_tanto2;
 
-            var person1 = MSSQL.MST.mst_person.SelectByKey(tanto1);
-            if (person1 != null)
-                tantoName1 = person1.psn_name;
+            // 担当者1の名前を取得
+            if (!string.IsNullOrEmpty(tanto1))
+            {
+                var person1 = MSSQL.MST.mst_person.SelectByKey(tanto1);
+                if (person1 != null)
+                    tantoName1 = person1.psn_name;
+            }
 
-            var person2 = MSSQL.MST.mst_person.SelectByKey(tanto2);
-            if (person2 != null)
-                tantoName2 = person2.psn_name;
+            // 担当者2の名前を取得
+            if (!string.IsNullOrEmpty(tanto2))
+            {
+                var person2 = MSSQL.MST.mst_person.SelectByKey(tanto2);
+                if (person2 != null)
+                    tantoName2 = person2.psn_name;
+            }
         }
 
         private void LoadSchedule()
