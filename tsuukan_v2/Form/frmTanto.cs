@@ -16,6 +16,9 @@ namespace tsuukan_v2.Form
             "日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"
         };
 
+        // 担当者2の「未設定（削除）」用表示文字
+        private const string Tanto2NoneText = "---";
+
         private string _selectedOriginalDay = null;
         private bool _isBindingGrid = false;
         private string _selectedOriginalId2 = null;
@@ -57,6 +60,9 @@ namespace tsuukan_v2.Form
             cb_tanto1.Clear();
             cb_tanto2.Clear();
 
+            // 担当者2の先頭に「---」（未設定／削除用）を追加する
+            cb_tanto2.AddItem(Tanto2NoneText, "");
+
             foreach (var person in people.OrderBy(x => x.psn_ID))
             {
                 string id = Convert.ToString(person.psn_ID);
@@ -67,7 +73,7 @@ namespace tsuukan_v2.Form
             }
 
             cb_tanto1.SelectedIndex = -1;
-            cb_tanto2.SelectedIndex = -1;
+            cb_tanto2.SelectedIndex = 0;
         }
 
         private static bool IsHalfWidthDigitsOnly(string value)
@@ -288,10 +294,11 @@ namespace tsuukan_v2.Form
             else
                 cb_tanto1.SelectedIndex = -1;
 
+            // 担当者2が空または存在しない場合は「---」を選択する
             if (!string.IsNullOrEmpty(tanto2) && IsPersonExists(tanto2))
                 cb_tanto2.SelectedValue = tanto2;
             else
-                cb_tanto2.SelectedIndex = -1;
+                cb_tanto2.SelectedIndex = 0;
 
             txt_biko.Text = r.Cells["tnt_biko"]?.Value?.ToString() ?? "";
         }
@@ -310,6 +317,12 @@ namespace tsuukan_v2.Form
             string tanto1 = cb_tanto1.SelectedValue;
             string tanto2 = cb_tanto2.SelectedValue;
             string biko = txt_biko.Text.Trim();
+
+            // 担当者2で「---」（空値）が選択された場合はクリア（null）扱いとする
+            if (string.IsNullOrWhiteSpace(tanto2) || tanto2 == Tanto2NoneText)
+            {
+                tanto2 = null;
+            }
 
             // 選択後に社員マスタから削除されていないか、保存直前に再確認する
             if (!string.IsNullOrEmpty(tanto1) && !IsPersonExists(tanto1))
@@ -632,13 +645,13 @@ namespace tsuukan_v2.Form
 
         private void btn_add_Click(object sender, EventArgs e)
         {
-            // 社員番号が半角数字6桁か確認する
             string id = txt_tantoid.Text.Trim();
 
-            if (!IsSixDigitId(id))
+            // 空欄または半角数字以外の場合はエラーとする
+            if (!IsHalfWidthDigitsOnly(id))
             {
                 MessageBox.Show(
-                    "社員番号は半角数字6桁で入力してください。",
+                    "社員番号は半角数字で入力してください。",
                     "入力エラー",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
@@ -647,13 +660,20 @@ namespace tsuukan_v2.Form
                 return;
             }
 
+            // 6桁未満の場合は先頭を0埋めして6桁にする（例: 9896 → 009896）
+            if (id.Length < 6)
+            {
+                id = id.PadLeft(6, '0');
+                txt_tantoid.Text = id;
+            }
+
             // 必須項目・入力内容を確認する
-            if (!TryBuildPerson(out var data, id, false))
+            if (!TryBuildPerson(out var data, id, true))
                 return;
 
             try
             {
-                // 社員番号の重複チェック
+                // 社員番号の重複チェック（0埋め後の6桁IDで確認する）
                 if (MST.mst_person.ExistsById(data.psn_ID))
                 {
                     MessageBox.Show(
