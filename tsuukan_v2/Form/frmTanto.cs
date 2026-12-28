@@ -21,6 +21,8 @@ namespace tsuukan_v2.Form
         private string _selectedOriginalId2 = null;
         private bool _isBindingGrid2 = false;
         private bool _isSanitizingId2 = false;
+        // スコア欄の入力整形中の再入防止フラグ
+        private bool _isSanitizingScore = false;
 
         public frmTanto()
         {
@@ -33,6 +35,11 @@ namespace tsuukan_v2.Form
             txt_tantoid.TextChanged += txt_tantoid_TextChanged;
             txt_tantoid.ImeMode = ImeMode.Disable;
             txt_tantoid.MaxLength = 6;
+
+            // スコア欄は半角数字のみ入力可能にする
+            txt_score.KeyPress += txt_score_KeyPress;
+            txt_score.TextChanged += txt_score_TextChanged;
+            txt_score.ImeMode = ImeMode.Disable;
         }
 
         private void frmtanto_Load(object sender, EventArgs e)
@@ -106,14 +113,15 @@ namespace tsuukan_v2.Form
                         StringComparison.Ordinal)
                 );
         }
+
         // 今週の担当マスタに既に登録されている社員を確認する
         private bool ConfirmWeeklyDuplicate(OBJ.mst_tanto data, string excludeDay)
         {
             var personIds = new[]
             {
-        data.tnt_tanto1,
-        data.tnt_tanto2
-    }
+                data.tnt_tanto1,
+                data.tnt_tanto2
+            }
             .Where(id => !string.IsNullOrWhiteSpace(id))
             .Select(id => id.Trim())
             .Distinct(StringComparer.Ordinal)
@@ -284,6 +292,7 @@ namespace tsuukan_v2.Form
                 cb_tanto2.SelectedValue = tanto2;
             else
                 cb_tanto2.SelectedIndex = -1;
+
             txt_biko.Text = r.Cells["tnt_biko"]?.Value?.ToString() ?? "";
         }
 
@@ -343,79 +352,77 @@ namespace tsuukan_v2.Form
             MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-
-
-private void btn_update_Click(object sender, EventArgs e)
-{
-    if (!TryBuildTanto(out var data))
-        return;
-
-    string oldDay = !string.IsNullOrEmpty(_selectedOriginalDay)
-        ? _selectedOriginalDay
-        : data.tnt_dayOfWeek;
-
-    string newDay = data.tnt_dayOfWeek;
-
-    bool isChangingDay = !string.Equals(
-        oldDay,
-        newDay,
-        StringComparison.Ordinal);
-
-    try
-    {
-        if (!MST.mst_tanto.ExistsById(oldDay))
+        private void btn_update_Click(object sender, EventArgs e)
         {
-            ShowWarning("該当するデータが見つかりません。", "エラー");
-            return;
+            if (!TryBuildTanto(out var data))
+                return;
+
+            string oldDay = !string.IsNullOrEmpty(_selectedOriginalDay)
+                ? _selectedOriginalDay
+                : data.tnt_dayOfWeek;
+
+            string newDay = data.tnt_dayOfWeek;
+
+            bool isChangingDay = !string.Equals(
+                oldDay,
+                newDay,
+                StringComparison.Ordinal);
+
+            try
+            {
+                if (!MST.mst_tanto.ExistsById(oldDay))
+                {
+                    ShowWarning("該当するデータが見つかりません。", "エラー");
+                    return;
+                }
+
+                // 変更先の曜日が既に登録されているか確認する
+                if (isChangingDay && MST.mst_tanto.ExistsById(newDay))
+                {
+                    ShowWarning(
+                        data.tnt_youbi + " はすでに登録されているため変更できません。",
+                        "重複エラー");
+                    return;
+                }
+
+                // 今週の他の曜日に同じ社員が登録されているか確認する
+                if (!ConfirmWeeklyDuplicate(data, oldDay))
+                    return;
+
+                string confirmMsg = isChangingDay
+                    ? GetDayName(GetDayCode(oldDay))
+                        + " を " + data.tnt_youbi + " に変更して更新しますか？"
+                    : data.tnt_youbi + " のデータを更新しますか？";
+
+                if (MessageBox.Show(
+                    confirmMsg,
+                    "更新確認",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question) != DialogResult.Yes)
+                {
+                    return;
+                }
+
+                int affected = isChangingDay
+                    ? MST.mst_tanto.UpdateTantoWithDay(oldDay, data)
+                    : MST.mst_tanto.UpdateTanto(data);
+
+                if (affected <= 0)
+                {
+                    ShowWarning("更新に失敗しました。", "エラー");
+                    return;
+                }
+
+                FinishSave(
+                    "データを更新しました。",
+                    "更新完了",
+                    newDay);
+            }
+            catch (Exception ex)
+            {
+                ShowError("更新エラー：\n" + ex.Message);
+            }
         }
-
-        // 変更先の曜日が既に登録されているか確認する
-        if (isChangingDay && MST.mst_tanto.ExistsById(newDay))
-        {
-            ShowWarning(
-                data.tnt_youbi + " はすでに登録されているため変更できません。",
-                "重複エラー");
-            return;
-        }
-
-        // 今週の他の曜日に同じ社員が登録されているか確認する
-        if (!ConfirmWeeklyDuplicate(data, oldDay))
-            return;
-
-        string confirmMsg = isChangingDay
-            ? GetDayName(GetDayCode(oldDay))
-                + " を " + data.tnt_youbi + " に変更して更新しますか？"
-            : data.tnt_youbi + " のデータを更新しますか？";
-
-        if (MessageBox.Show(
-            confirmMsg,
-            "更新確認",
-            MessageBoxButtons.YesNo,
-            MessageBoxIcon.Question) != DialogResult.Yes)
-        {
-            return;
-        }
-
-        int affected = isChangingDay
-            ? MST.mst_tanto.UpdateTantoWithDay(oldDay, data)
-            : MST.mst_tanto.UpdateTanto(data);
-
-        if (affected <= 0)
-        {
-            ShowWarning("更新に失敗しました。", "エラー");
-            return;
-        }
-
-        FinishSave(
-            "データを更新しました。",
-            "更新完了",
-            newDay);
-    }
-    catch (Exception ex)
-    {
-        ShowError("更新エラー：\n" + ex.Message);
-    }
-}
 
         private void dataGridView1_SelectionChanged(object sender, EventArgs e)
         {
@@ -428,18 +435,18 @@ private void btn_update_Click(object sender, EventArgs e)
             ApplyRowToInputs(r);
         }
 
+        // 社員番号欄：制御キーと半角数字（0〜9）のみ許可する
         private void txt_tantoid_KeyPress(object sender, KeyPressEventArgs e)
         {
-            // Cho phép phím điều khiển (Backspace, Ctrl+C/V/X...)
             if (char.IsControl(e.KeyChar)) return;
 
-            // Chỉ cho phép số half-width ('0'..'9'), chặn chữ và số full-width (０-９)
             if (e.KeyChar < '0' || e.KeyChar > '9')
             {
                 e.Handled = true;
             }
         }
 
+        // 社員番号欄：貼り付け等で混入した半角数字以外の文字を除去する
         private void txt_tantoid_TextChanged(object sender, EventArgs e)
         {
             if (_isBindingGrid2 || _isSanitizingId2) return;
@@ -459,6 +466,41 @@ private void btn_update_Click(object sender, EventArgs e)
                 finally
                 {
                     _isSanitizingId2 = false;
+                }
+            }
+        }
+
+        // スコア欄：制御キーと半角数字（0〜9）のみ許可する
+        private void txt_score_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (char.IsControl(e.KeyChar)) return;
+
+            if (e.KeyChar < '0' || e.KeyChar > '9')
+            {
+                e.Handled = true;
+            }
+        }
+
+        // スコア欄：貼り付け等で混入した半角数字以外の文字を除去する
+        private void txt_score_TextChanged(object sender, EventArgs e)
+        {
+            if (_isBindingGrid2 || _isSanitizingScore) return;
+
+            string current = txt_score.Text;
+            string filtered = new string(current.Where(c => c >= '0' && c <= '9').ToArray());
+
+            if (current != filtered)
+            {
+                _isSanitizingScore = true;
+                try
+                {
+                    int selStart = txt_score.SelectionStart;
+                    txt_score.Text = filtered;
+                    txt_score.SelectionStart = Math.Min(selStart, filtered.Length);
+                }
+                finally
+                {
+                    _isSanitizingScore = false;
                 }
             }
         }
@@ -521,6 +563,7 @@ private void btn_update_Click(object sender, EventArgs e)
                 _isBindingGrid2 = false;
             }
         }
+
         private bool TryBuildPerson(
             out OBJ.mst_person data,
             string idOverride = null,
@@ -706,6 +749,7 @@ private void btn_update_Click(object sender, EventArgs e)
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
         private void dataGridView2_SelectionChanged(object sender, EventArgs e)
         {
             if (_isBindingGrid2) return;
@@ -744,17 +788,9 @@ private void btn_update_Click(object sender, EventArgs e)
                 return;
             }
 
-            // Luôn cố định theo psn_ID của dòng đang chọn; bỏ qua thay đổi trên txt_tantoid
+            // 選択行の社員番号を固定し、名前・スコア・備考のみ更新する
             if (!TryBuildPerson(out var data, originalId, false))
                 return;
-
-            //string typedId = txt_tantoid.Text.Trim();
-            //if (!string.IsNullOrEmpty(typedId) && !string.Equals(typedId, originalId, StringComparison.Ordinal))
-            //{
-            //    MessageBox.Show(
-            //        "担当者IDは変更できません。選択中のID：" + originalId + " の名前・スコア・備考のみ更新します。",
-            //        "お知らせ", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //}
 
             try
             {

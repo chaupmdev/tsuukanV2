@@ -17,6 +17,7 @@ namespace tsuukan_v2.Form
         {
             InitializeComponent();
         }
+
         private int year = DateTime.Today.Year;
         private int month = DateTime.Today.Month;
 
@@ -31,7 +32,6 @@ namespace tsuukan_v2.Form
         private bool isSyncing = false;
         private bool hasLoadedAllEntries = false;
         private bool isTodayPaintHooked = false;
-
 
         private void frmBase_Load(object sender, EventArgs e)
         {
@@ -51,10 +51,15 @@ namespace tsuukan_v2.Form
             InitRichTextBoxStyle(nichishuku);
             InitRichTextBoxStyle(rtbLastWorkday);
 
+            // 入力完了後（フォーカス移動時）に祝日欄の形式・年チェックを行う
+            nichishuku.Leave -= nichishuku_Leave;
+            nichishuku.Leave += nichishuku_Leave;
+
             LoadEntriesFromDbAndIni();
             LoadCalendar(year, month);
         }
 
+        // DBとINIファイルから祝日・最終出勤日を読み込む
         private void LoadEntriesFromDbAndIni()
         {
             holidayEntries.Clear();
@@ -69,10 +74,11 @@ namespace tsuukan_v2.Form
                 {
                     if (string.IsNullOrWhiteSpace(r.cal_date)) continue;
 
-                    string key = r.cal_date.Trim().Replace('-', '/');
+                    string key = r.cal_date.Trim();
                     string p = (r.cal_pattern ?? "1").Trim();
                     string biko = (r.cal_biko ?? string.Empty).Trim();
 
+                    // DBの yyyy/MM/dd 形式のみ受け付ける
                     if (!DateTime.TryParseExact(key, "yyyy/MM/dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt))
                         continue;
 
@@ -110,7 +116,7 @@ namespace tsuukan_v2.Form
             hasLoadedAllEntries = true;
         }
 
-
+        // ini/holiday.txt から祝日一覧を読み込む（yyyy/MM/dd 形式のみ）
         private Dictionary<string, string> LoadHolidaysFromIni()
         {
             var result = new Dictionary<string, string>();
@@ -125,8 +131,7 @@ namespace tsuukan_v2.Form
                     if (string.IsNullOrEmpty(line)) continue;
 
                     ParseLine(line, out string datePart, out string biko);
-                    string normalized = datePart.Replace('-', '/');
-                    if (DateTime.TryParseExact(normalized, new[] { "yyyy/MM/dd", "yyyy/M/d" },
+                    if (DateTime.TryParseExact(datePart, "yyyy/MM/dd",
                         CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt))
                     {
                         result[dt.ToString("yyyy/MM/dd")] = biko;
@@ -139,7 +144,7 @@ namespace tsuukan_v2.Form
             return result;
         }
 
-
+        // 1行のテキストを「日付部分」と「備考部分（括弧内）」に分解する
         private static void ParseLine(string line, out string datePart, out string biko)
         {
             biko = string.Empty;
@@ -156,7 +161,7 @@ namespace tsuukan_v2.Form
             }
         }
 
-
+        // 指定した年月のカレンダーを画面に描画する
         private void LoadCalendar(int y, int m)
         {
             if (!hasLoadedAllEntries)
@@ -194,6 +199,7 @@ namespace tsuukan_v2.Form
             RefreshCalendarColors();
         }
 
+        // 祝日・最終出勤日の情報から当月のパターンと備考を再構築する
         private void RebuildMonthPatternsFromEntries()
         {
             monthPatterns.Clear();
@@ -266,6 +272,7 @@ namespace tsuukan_v2.Form
             rtb.SelectionColor = rtb.ForeColor;
         }
 
+        // 表示中の年の祝日・最終出勤日をテキストボックスへ反映する
         private void SyncTextBoxesFromEntries()
         {
             isSyncing = true;
@@ -296,13 +303,14 @@ namespace tsuukan_v2.Form
             }
         }
 
+        // 表示中の年に対応するエントリのみを差し替える
         private void ReplaceEntriesForCurrentYear(Dictionary<string, string> targetStore, Dictionary<string, string> parsed)
         {
             string yearPrefix = year.ToString("D4") + "/";
             foreach (var k in targetStore.Keys.Where(x => x.StartsWith(yearPrefix)).ToList())
                 targetStore.Remove(k);
 
-            foreach (var kv in parsed)
+            foreach (var kv in parsed.Where(x => x.Key.StartsWith(yearPrefix)))
                 targetStore[kv.Key] = kv.Value;
         }
 
@@ -314,11 +322,28 @@ namespace tsuukan_v2.Form
             try { ForceUniformStyle(nichishuku); }
             finally { isSyncing = false; }
 
+            // 入力中はエラーを出さず、正しい形式・年の日付のみカレンダー色へ反映する
             ParseBox(nichishuku, "祝日", out var parsed, out _);
             ReplaceEntriesForCurrentYear(holidayEntries, parsed);
 
             RebuildMonthPatternsFromEntries();
             RefreshCalendarColors();
+        }
+
+        private void nichishuku_Leave(object sender, EventArgs e)
+        {
+            if (isSyncing) return;
+
+            // フォーカスが外れたタイミングで形式エラー・他年エラーをチェックする
+            ParseBox(nichishuku, "祝日", out _, out var errors);
+            if (errors.Count > 0)
+            {
+                MessageBox.Show(
+                    string.Join(Environment.NewLine, errors),
+                    "入力エラー",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
         }
 
         private void richTextBox1_TextChanged(object sender, EventArgs e)
@@ -336,6 +361,7 @@ namespace tsuukan_v2.Form
             RefreshCalendarColors();
         }
 
+        // 最終出勤日欄（1日のみ）を解析・検証する（yyyy/MM/dd 形式のみ）
         private void ParseSingleLastWorkdayBox(
             out Dictionary<string, string> parsed,
             out List<string> errors)
@@ -358,24 +384,22 @@ namespace tsuukan_v2.Form
             {
                 ParseLine(lines[i], out string datePart, out string biko);
 
-                string normalizedDate = datePart.Replace('-', '/');
-                if (normalizedDate.Length <= 5 && normalizedDate.Contains("/"))
-                    normalizedDate = string.Format("{0:D4}/{1}", year, normalizedDate);
-
+                // yyyy/MM/dd 形式のみ許可する（yyyy-MM-dd や省略表記はエラー）
                 if (!DateTime.TryParseExact(
-                    normalizedDate,
-                    new[] { "yyyy/MM/dd", "yyyy/M/d" },
+                    datePart,
+                    "yyyy/MM/dd",
                     CultureInfo.InvariantCulture,
                     DateTimeStyles.None,
                     out DateTime dt))
                 {
-                    errors.Add($"[最終出勤日] {i + 1}行目: \"{datePart}\" は存在しない日付です（例: {year}/{month:D2}/01）。");
+                    errors.Add($"[最終出勤日] {i + 1}行目: \"{datePart}\" は yyyy/MM/dd 形式で入力してください（例: {year}/{month:D2}/01）。");
                     continue;
                 }
 
+                // 表示中の年以外の日付はエラーにする
                 if (dt.Year != year)
                 {
-                    errors.Add($"[最終出勤日] {year}年画面では {year}年の日付を入力してください。");
+                    errors.Add($"[最終出勤日] {year}年画面では {year}年の日付を入力してください（入力: {dt:yyyy/MM/dd}）。");
                     continue;
                 }
 
@@ -392,6 +416,7 @@ namespace tsuukan_v2.Form
             }
         }
 
+        // 祝日欄の各行を解析・検証する（yyyy/MM/dd 形式かつ表示年のみ許可）
         private void ParseBox(
             RichTextBox rtb,
             string boxLabel,
@@ -412,18 +437,22 @@ namespace tsuukan_v2.Form
 
                 ParseLine(line, out string datePart, out string biko);
 
-                string normalizedDate = datePart.Replace('-', '/');
-                if (normalizedDate.Length <= 5 && normalizedDate.Contains("/"))
-                    normalizedDate = string.Format("{0:D4}/{1}", year, normalizedDate);
-
+                // yyyy/MM/dd 形式のみ許可する（yyyy-MM-dd や省略表記はエラー）
                 if (!DateTime.TryParseExact(
-                    normalizedDate,
-                    new[] { "yyyy/MM/dd", "yyyy/M/d" },
+                    datePart,
+                    "yyyy/MM/dd",
                     CultureInfo.InvariantCulture,
                     DateTimeStyles.None,
                     out DateTime dt))
                 {
-                    errors.Add($"[{boxLabel}] {i + 1}行目: \"{datePart}\" は存在しない日付です（例: {year}/{month:D2}/01）。");
+                    errors.Add($"[{boxLabel}] {i + 1}行目: \"{datePart}\" は yyyy/MM/dd 形式で入力してください（例: {year}/{month:D2}/01）。");
+                    continue;
+                }
+
+                // 表示中の年以外の日付はエラーにする
+                if (dt.Year != year)
+                {
+                    errors.Add($"[{boxLabel}] {i + 1}行目: {year}年画面では {year}年の日付を入力してください（入力: {dt:yyyy/MM/dd}）。");
                     continue;
                 }
 
@@ -451,6 +480,7 @@ namespace tsuukan_v2.Form
             isTodayPaintHooked = true;
         }
 
+        // 本日の日付ラベルに枠線と「今日」バッジを描画する
         private void DayLabel_Paint(object sender, PaintEventArgs e)
         {
             if (!(sender is Label lbl) || !(lbl.Tag is DateTime dt)) return;
@@ -474,6 +504,7 @@ namespace tsuukan_v2.Form
             }
         }
 
+        // カレンダー各日付の背景色・文字色を更新する
         private void RefreshCalendarColors()
         {
             EnsureTodayPaintHooks();
@@ -565,6 +596,7 @@ namespace tsuukan_v2.Form
             }
         }
 
+        // カレンダー1日分のデータを登録または更新する
         private void SaveCalendarRow(string calDate, string calPattern, string calBiko)
         {
             int affected;
@@ -598,6 +630,5 @@ namespace tsuukan_v2.Form
         }
 
         private void btn_close_Click(object sender, EventArgs e) => this.Close();
-
     }
 }

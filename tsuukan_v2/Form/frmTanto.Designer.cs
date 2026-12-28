@@ -109,7 +109,7 @@ namespace tsuukan_v2.Form
             this.cb_tanto2.SelectedIndex = -1;
             this.cb_tanto2.SelectedValue = "";
             this.cb_tanto2.Size = new System.Drawing.Size(388, 29);
-            this.cb_tanto2.TabIndex = 27;
+            this.cb_tanto2.TabIndex = 4;
             // 
             // cb_tanto1
             // 
@@ -126,7 +126,7 @@ namespace tsuukan_v2.Form
             this.cb_tanto1.SelectedIndex = -1;
             this.cb_tanto1.SelectedValue = "";
             this.cb_tanto1.Size = new System.Drawing.Size(388, 29);
-            this.cb_tanto1.TabIndex = 26;
+            this.cb_tanto1.TabIndex = 3;
             // 
             // txtDay
             // 
@@ -137,7 +137,7 @@ namespace tsuukan_v2.Form
             this.txtDay.PasteType = CtrlLib.MyControls.PasteTypes.RangeAndRemove;
             this.txtDay.ReadOnly = true;
             this.txtDay.Size = new System.Drawing.Size(388, 32);
-            this.txtDay.TabIndex = 25;
+            this.txtDay.TabIndex = 2;
             this.txtDay.TabStop = false;
             // 
             // btn_update
@@ -149,7 +149,7 @@ namespace tsuukan_v2.Form
             this.btn_update.Location = new System.Drawing.Point(398, 218);
             this.btn_update.Name = "btn_update";
             this.btn_update.Size = new System.Drawing.Size(117, 45);
-            this.btn_update.TabIndex = 4;
+            this.btn_update.TabIndex = 6;
             this.btn_update.Text = "✎ 変更";
             this.btn_update.UseVisualStyleBackColor = false;
             this.btn_update.Click += new System.EventHandler(this.btn_update_Click);
@@ -162,7 +162,7 @@ namespace tsuukan_v2.Form
             this.txt_biko.Name = "txt_biko";
             this.txt_biko.PasteType = CtrlLib.MyControls.PasteTypes.RangeAndRemove;
             this.txt_biko.Size = new System.Drawing.Size(388, 31);
-            this.txt_biko.TabIndex = 3;
+            this.txt_biko.TabIndex = 5;
             // 
             // 備考
             // 
@@ -257,7 +257,7 @@ namespace tsuukan_v2.Form
             this.dataGridView1.RowTemplate.Height = 21;
             this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dataGridView1.Size = new System.Drawing.Size(556, 260);
-            this.dataGridView1.TabIndex = 5;
+            this.dataGridView1.TabIndex = 1;
             this.dataGridView1.SelectionChanged += new System.EventHandler(this.dataGridView1_SelectionChanged);
             // 
             // panel1
@@ -315,10 +315,11 @@ namespace tsuukan_v2.Form
             this.txt_score.Caption = null;
             this.txt_score.Font = new System.Drawing.Font("MS UI Gothic", 15.75F, System.Drawing.FontStyle.Bold);
             this.txt_score.Location = new System.Drawing.Point(156, 120);
+            this.txt_score.MaxLength = 6;
             this.txt_score.Name = "txt_score";
             this.txt_score.PasteType = CtrlLib.MyControls.PasteTypes.RangeAndRemove;
             this.txt_score.Size = new System.Drawing.Size(381, 32);
-            this.txt_score.TabIndex = 34;
+            this.txt_score.TabIndex = 10;
             // 
             // txt_tantoid
             // 
@@ -329,7 +330,7 @@ namespace tsuukan_v2.Form
             this.txt_tantoid.Name = "txt_tantoid";
             this.txt_tantoid.PasteType = CtrlLib.MyControls.PasteTypes.RangeAndRemove;
             this.txt_tantoid.Size = new System.Drawing.Size(381, 32);
-            this.txt_tantoid.TabIndex = 33;
+            this.txt_tantoid.TabIndex = 8;
             // 
             // txt_tantomei
             // 
@@ -339,7 +340,7 @@ namespace tsuukan_v2.Form
             this.txt_tantomei.Name = "txt_tantomei";
             this.txt_tantomei.PasteType = CtrlLib.MyControls.PasteTypes.RangeAndRemove;
             this.txt_tantomei.Size = new System.Drawing.Size(381, 32);
-            this.txt_tantomei.TabIndex = 32;
+            this.txt_tantomei.TabIndex = 9;
             // 
             // label5
             // 
@@ -393,7 +394,7 @@ namespace tsuukan_v2.Form
             this.txt_biko2.Name = "txt_biko2";
             this.txt_biko2.PasteType = CtrlLib.MyControls.PasteTypes.RangeAndRemove;
             this.txt_biko2.Size = new System.Drawing.Size(381, 32);
-            this.txt_biko2.TabIndex = 23;
+            this.txt_biko2.TabIndex = 11;
             // 
             // btn_delete
             // 
@@ -404,7 +405,7 @@ namespace tsuukan_v2.Form
             this.btn_delete.Location = new System.Drawing.Point(422, 218);
             this.btn_delete.Name = "btn_delete";
             this.btn_delete.Size = new System.Drawing.Size(117, 45);
-            this.btn_delete.TabIndex = 22;
+            this.btn_delete.TabIndex = 14;
             this.btn_delete.Text = "🗑 削除 ";
             this.btn_delete.UseVisualStyleBackColor = false;
             this.btn_delete.Click += new System.EventHandler(this.btn_delete_Click);
@@ -418,7 +419,7 @@ namespace tsuukan_v2.Form
             this.btn_update2.Location = new System.Drawing.Point(290, 218);
             this.btn_update2.Name = "btn_update2";
             this.btn_update2.Size = new System.Drawing.Size(117, 45);
-            this.btn_update2.TabIndex = 21;
+            this.btn_update2.TabIndex = 13;
             this.btn_update2.Text = "✎ 変更";
             this.btn_update2.UseVisualStyleBackColor = false;
             this.btn_update2.Click += new System.EventHandler(this.btn_update2_Click);
@@ -432,7 +433,7 @@ namespace tsuukan_v2.Form
             this.btn_add.Location = new System.Drawing.Point(158, 218);
             this.btn_add.Name = "btn_add";
             this.btn_add.Size = new System.Drawing.Size(117, 45);
-            this.btn_add.TabIndex = 20;
+            this.btn_add.TabIndex = 12;
             this.btn_add.Text = "+ 追加";
             this.btn_add.UseVisualStyleBackColor = false;
             this.btn_add.Click += new System.EventHandler(this.btn_add_Click);
@@ -489,7 +490,7 @@ namespace tsuukan_v2.Form
             this.dataGridView2.RowTemplate.Height = 21;
             this.dataGridView2.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dataGridView2.Size = new System.Drawing.Size(578, 264);
-            this.dataGridView2.TabIndex = 0;
+            this.dataGridView2.TabIndex = 7;
             this.dataGridView2.SelectionChanged += new System.EventHandler(this.dataGridView2_SelectionChanged);
             // 
             // frmTanto
