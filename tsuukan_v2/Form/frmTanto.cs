@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Text;
 using System.Windows.Forms;
 using MST = tsuukan_v2.MSSQL.MST;
 using OBJ = tsuukan_v2.MSSQL.MST.OBJ;
@@ -18,6 +19,9 @@ namespace tsuukan_v2.Form
 
         // 担当者2の「未設定（削除）」用表示文字
         private const string Tanto2NoneText = "---";
+
+        // 社員名（psn_name: varchar(10)）の最大バイト数（Shift_JIS）
+        private const int MaxPersonNameBytes = 10;
 
         private string _selectedOriginalDay = null;
         private bool _isBindingGrid = false;
@@ -39,6 +43,9 @@ namespace tsuukan_v2.Form
             txt_tantoid.ImeMode = ImeMode.Disable;
             txt_tantoid.MaxLength = 6;
 
+            // DBの psn_name が varchar(10) のため、画面上も最大10文字に制限する
+            txt_tantomei.MaxLength = 10;
+
             // スコア欄は半角数字のみ入力可能にする
             txt_score.KeyPress += txt_score_KeyPress;
             txt_score.TextChanged += txt_score_TextChanged;
@@ -50,6 +57,15 @@ namespace tsuukan_v2.Form
             LoadTantoCombo();
             LoadTantoGrid();
             LoadPersonGrid();
+        }
+
+        // Shift_JIS（CP932）でのバイト数を取得する
+        private static int GetShiftJisByteCount(string text)
+        {
+            if (string.IsNullOrEmpty(text))
+                return 0;
+
+            return Encoding.GetEncoding(932).GetByteCount(text);
         }
 
         // mst_person の担当者一覧を ucComboBox に設定する
@@ -597,6 +613,18 @@ namespace tsuukan_v2.Form
             {
                 MessageBox.Show("必須項目を入力してください。", "入力エラー",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+
+            // 社員名のバイト数チェック（DBの psn_name が varchar(10) のため Shift_JIS で10バイト以内）
+            if (GetShiftJisByteCount(name) > MaxPersonNameBytes)
+            {
+                MessageBox.Show(
+                    "社員名は全角5文字（半角10文字）以内で入力してください。",
+                    "入力エラー",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                txt_tantomei.Focus();
                 return false;
             }
 
