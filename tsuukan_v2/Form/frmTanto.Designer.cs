@@ -29,9 +29,9 @@ namespace tsuukan_v2.Form
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panel2 = new System.Windows.Forms.Panel();
             this.cb_tanto2 = new CtrlLib.MyControls.ucComboBox();
             this.cb_tanto1 = new CtrlLib.MyControls.ucComboBox();
@@ -101,13 +101,14 @@ namespace tsuukan_v2.Form
             this.cb_tanto2.CurrentIndex = 0;
             this.cb_tanto2.DropDownHeight = 106;
             this.cb_tanto2.DropDownWidth = 388;
+            this.cb_tanto2.Font = new System.Drawing.Font("MS UI Gothic", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.cb_tanto2.LabelVisible = false;
-            this.cb_tanto2.Location = new System.Drawing.Point(127, 122);
+            this.cb_tanto2.Location = new System.Drawing.Point(127, 118);
             this.cb_tanto2.MoveFlg = false;
             this.cb_tanto2.Name = "cb_tanto2";
             this.cb_tanto2.SelectedIndex = -1;
             this.cb_tanto2.SelectedValue = "";
-            this.cb_tanto2.Size = new System.Drawing.Size(388, 21);
+            this.cb_tanto2.Size = new System.Drawing.Size(388, 29);
             this.cb_tanto2.TabIndex = 27;
             // 
             // cb_tanto1
@@ -117,13 +118,14 @@ namespace tsuukan_v2.Form
             this.cb_tanto1.CurrentIndex = 0;
             this.cb_tanto1.DropDownHeight = 106;
             this.cb_tanto1.DropDownWidth = 388;
+            this.cb_tanto1.Font = new System.Drawing.Font("MS UI Gothic", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.cb_tanto1.LabelVisible = false;
-            this.cb_tanto1.Location = new System.Drawing.Point(127, 72);
+            this.cb_tanto1.Location = new System.Drawing.Point(127, 69);
             this.cb_tanto1.MoveFlg = false;
             this.cb_tanto1.Name = "cb_tanto1";
             this.cb_tanto1.SelectedIndex = -1;
             this.cb_tanto1.SelectedValue = "";
-            this.cb_tanto1.Size = new System.Drawing.Size(388, 21);
+            this.cb_tanto1.Size = new System.Drawing.Size(388, 29);
             this.cb_tanto1.TabIndex = 26;
             // 
             // txtDay
@@ -156,7 +158,7 @@ namespace tsuukan_v2.Form
             // 
             this.txt_biko.Caption = null;
             this.txt_biko.Font = new System.Drawing.Font("MS UI Gothic", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.txt_biko.Location = new System.Drawing.Point(127, 168);
+            this.txt_biko.Location = new System.Drawing.Point(127, 167);
             this.txt_biko.Name = "txt_biko";
             this.txt_biko.PasteType = CtrlLib.MyControls.PasteTypes.RangeAndRemove;
             this.txt_biko.Size = new System.Drawing.Size(388, 31);
@@ -178,7 +180,7 @@ namespace tsuukan_v2.Form
             this.担当者2.AutoSize = true;
             this.担当者2.BackColor = System.Drawing.Color.White;
             this.担当者2.Font = new System.Drawing.Font("Yu Gothic UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.担当者2.Location = new System.Drawing.Point(34, 122);
+            this.担当者2.Location = new System.Drawing.Point(34, 121);
             this.担当者2.Name = "担当者2";
             this.担当者2.Size = new System.Drawing.Size(67, 21);
             this.担当者2.TabIndex = 7;
@@ -189,7 +191,7 @@ namespace tsuukan_v2.Form
             this.担当者1.AutoSize = true;
             this.担当者1.BackColor = System.Drawing.Color.White;
             this.担当者1.Font = new System.Drawing.Font("Yu Gothic UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.担当者1.Location = new System.Drawing.Point(34, 72);
+            this.担当者1.Location = new System.Drawing.Point(34, 73);
             this.担当者1.Name = "担当者1";
             this.担当者1.Size = new System.Drawing.Size(64, 21);
             this.担当者1.TabIndex = 3;
@@ -223,35 +225,35 @@ namespace tsuukan_v2.Form
             this.dataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
             this.dataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("MS UI Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("MS UI Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("MS UI Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dataGridView1.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("MS UI Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridView1.DefaultCellStyle = dataGridViewCellStyle5;
             this.dataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dataGridView1.Location = new System.Drawing.Point(0, 0);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.ReadOnly = true;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("MS UI Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridView1.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("MS UI Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
+            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridView1.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
             this.dataGridView1.RowTemplate.Height = 21;
             this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dataGridView1.Size = new System.Drawing.Size(556, 260);
@@ -312,7 +314,7 @@ namespace tsuukan_v2.Form
             // 
             this.txt_score.Caption = null;
             this.txt_score.Font = new System.Drawing.Font("MS UI Gothic", 15.75F, System.Drawing.FontStyle.Bold);
-            this.txt_score.Location = new System.Drawing.Point(156, 119);
+            this.txt_score.Location = new System.Drawing.Point(156, 120);
             this.txt_score.Name = "txt_score";
             this.txt_score.PasteType = CtrlLib.MyControls.PasteTypes.RangeAndRemove;
             this.txt_score.Size = new System.Drawing.Size(381, 32);

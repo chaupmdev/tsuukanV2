@@ -713,28 +713,28 @@ private void btn_update_Click(object sender, EventArgs e)
             var r = dataGridView2.CurrentRow;
             if (r == null || r.IsNewRow) return;
 
-            string id = r.Cells[0].Value?.ToString() ?? "";
+            string id = r.Cells["psn_ID"]?.Value?.ToString()?.Trim()
+                ?? r.Cells[0].Value?.ToString()?.Trim()
+                ?? "";
             _selectedOriginalId2 = id;
 
             txt_tantoid.Text = id;
-            txt_tantomei.Text = r.Cells[1].Value?.ToString() ?? "";
-            txt_score.Text = r.Cells[2].Value?.ToString() ?? "";
-            txt_biko2.Text = r.Cells[3].Value?.ToString() ?? "";
+            txt_tantomei.Text = r.Cells["psn_name"]?.Value?.ToString() ?? r.Cells[1].Value?.ToString() ?? "";
+            txt_score.Text = r.Cells["psn_score"]?.Value?.ToString() ?? r.Cells[2].Value?.ToString() ?? "";
+            txt_biko2.Text = r.Cells["psn_biko"]?.Value?.ToString() ?? r.Cells[3].Value?.ToString() ?? "";
         }
 
         private void btn_update2_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(_selectedOriginalId2))
+            string originalId = (_selectedOriginalId2 ?? string.Empty).Trim();
+            if (string.IsNullOrEmpty(originalId))
             {
                 MessageBox.Show("更新する社員を一覧から選択してください。", "入力エラー",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            string oldId = _selectedOriginalId2;
-
-            // 選択した社員が社員マスタに存在するか確認する
-            if (!MST.mst_person.ExistsById(oldId))
+            if (!MST.mst_person.ExistsById(originalId))
             {
                 MessageBox.Show("選択した社員は社員マスタに存在しません。再読み込みしてください。",
                     "更新エラー", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -744,46 +744,26 @@ private void btn_update_Click(object sender, EventArgs e)
                 return;
             }
 
-            // 画面に入力された社員番号を取得する
-            if (!TryBuildPerson(out var data, null, false))
+            // Luôn cố định theo psn_ID của dòng đang chọn; bỏ qua thay đổi trên txt_tantoid
+            if (!TryBuildPerson(out var data, originalId, false))
                 return;
 
-            string newId = data.psn_ID;
-
-            bool isChangingId = !string.Equals(
-                oldId,
-                newId,
-                StringComparison.Ordinal);
+            //string typedId = txt_tantoid.Text.Trim();
+            //if (!string.IsNullOrEmpty(typedId) && !string.Equals(typedId, originalId, StringComparison.Ordinal))
+            //{
+            //    MessageBox.Show(
+            //        "担当者IDは変更できません。選択中のID：" + originalId + " の名前・スコア・備考のみ更新します。",
+            //        "お知らせ", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            //}
 
             try
             {
-                // 変更先の社員番号が既に登録されているか確認する
-                if (isChangingId && MST.mst_person.ExistsById(newId))
-                {
-                    MessageBox.Show(
-                        "ID：" + newId + " はすでに登録されているため変更できません。",
-                        "重複エラー",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-                    return;
-                }
-
-                string confirmMsg = isChangingId
-                    ? "ID：" + oldId + " を " + newId + " に変更して更新しますか？"
-                    : "ID：" + newId + " のデータを更新しますか？";
-
                 if (MessageBox.Show(
-                    confirmMsg,
-                    "更新確認",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question) != DialogResult.Yes)
+                    "ID：" + originalId + " の情報を更新しますか？",
+                    "更新確認", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
                     return;
 
-                // IDが変更された場合と変更されていない場合で処理を分ける
-                int affected = isChangingId
-                    ? MST.mst_person.UpdatePersonWithId(oldId, data)
-                    : MST.mst_person.UpdatePerson(data);
-
+                int affected = MST.mst_person.UpdatePerson(data);
                 if (affected <= 0)
                 {
                     MessageBox.Show("更新に失敗しました。", "エラー",
@@ -791,7 +771,7 @@ private void btn_update_Click(object sender, EventArgs e)
                     return;
                 }
 
-                LoadPersonGrid(newId);
+                LoadPersonGrid(originalId);
                 LoadTantoCombo();
 
                 MessageBox.Show("データを更新しました。", "更新完了",
