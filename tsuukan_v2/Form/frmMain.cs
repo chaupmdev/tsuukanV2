@@ -76,7 +76,7 @@ namespace tsuukan_v2.Forms
             int returnLength,
             IntPtr winHandle);
 
-        private bool oshiraseFlg = false;
+        private bool isTantoValid = false;
 
         public frmMain()
         {
@@ -175,6 +175,7 @@ namespace tsuukan_v2.Forms
             tanto2 = null;
             tantoName1 = null;
             tantoName2 = null;
+            isTantoValid = false;
 
             string dayOfWeek = ((int)nowDt.DayOfWeek).ToString();
             var tanto = MSSQL.MST.mst_tanto.SelectByKey(dayOfWeek);
@@ -193,7 +194,11 @@ namespace tsuukan_v2.Forms
             {
                 var person1 = MSSQL.MST.mst_person.SelectByKey(tanto1);
                 if (person1 != null)
+                {
                     tantoName1 = person1.psn_name;
+                    isTantoValid = true;
+                }
+                    
             }
 
             // 担当者2の名前を取得
@@ -201,7 +206,11 @@ namespace tsuukan_v2.Forms
             {
                 var person2 = MSSQL.MST.mst_person.SelectByKey(tanto2);
                 if (person2 != null)
+                {
                     tantoName2 = person2.psn_name;
+                    isTantoValid = true;
+                }
+                    
             }
         }
 
@@ -420,7 +429,7 @@ namespace tsuukan_v2.Forms
             pnl_jisseki.Visible = false;
             pnl_todayTanto.Visible = false;
 
-            lbl_tanto_click.Visible = !string.IsNullOrEmpty(tanto1);
+            lbl_tanto_click.Visible = isTantoValid;
             lbl_dairiTop.Visible = true;
             lbl_dairiBottom.Visible = true;
 
