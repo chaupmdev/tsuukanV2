@@ -70,12 +70,11 @@
             this.pnl_jisseki.BackColor = System.Drawing.Color.MidnightBlue;
             this.pnl_jisseki.CellBorderStyle = System.Windows.Forms.TableLayoutPanelCellBorderStyle.Single;
             this.pnl_jisseki.ColumnCount = 5;
-            this.pnl_jisseki.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 46.53938F));
-            this.pnl_jisseki.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 53.46062F));
-            this.pnl_jisseki.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 249F));
-            this.pnl_jisseki.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 261F));
-            this.pnl_jisseki.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 355F));
-            this.pnl_jisseki.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 147F));
+            this.pnl_jisseki.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 203F));
+            this.pnl_jisseki.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.pnl_jisseki.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.pnl_jisseki.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.pnl_jisseki.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
             this.pnl_jisseki.Controls.Add(this.lbl_check4, 4, 1);
             this.pnl_jisseki.Controls.Add(this.lbl_check3, 3, 1);
             this.pnl_jisseki.Controls.Add(this.lbl_check2, 2, 1);
@@ -98,9 +97,6 @@
             this.pnl_jisseki.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 49.4382F));
             this.pnl_jisseki.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50.5618F));
             this.pnl_jisseki.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 50F));
-            this.pnl_jisseki.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 23F));
-            this.pnl_jisseki.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 23F));
-            this.pnl_jisseki.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 23F));
             this.pnl_jisseki.Size = new System.Drawing.Size(1197, 163);
             this.pnl_jisseki.TabIndex = 0;
             // 
@@ -109,39 +105,48 @@
             this.lbl_check4.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.lbl_check4.AutoSize = true;
             this.lbl_check4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(240)))), ((int)(((byte)(253)))));
             this.lbl_check4.Font = new System.Drawing.Font("Times New Roman", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_check4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(40)))), ((int)(((byte)(85)))));
-            this.lbl_check4.Location = new System.Drawing.Point(840, 55);
+            this.lbl_check4.Location = new System.Drawing.Point(949, 55);
             this.lbl_check4.Margin = new System.Windows.Forms.Padding(0);
             this.lbl_check4.Name = "lbl_check4";
-            this.lbl_check4.Size = new System.Drawing.Size(356, 55);
+            this.lbl_check4.Size = new System.Drawing.Size(247, 55);
             this.lbl_check4.TabIndex = 16;
             this.lbl_check4.Text = "担当";
             this.lbl_check4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lbl_check3
             // 
+            this.lbl_check3.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lbl_check3.AutoSize = true;
             this.lbl_check3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(240)))), ((int)(((byte)(253)))));
             this.lbl_check3.Font = new System.Drawing.Font("Times New Roman", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_check3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(40)))), ((int)(((byte)(85)))));
-            this.lbl_check3.Location = new System.Drawing.Point(578, 55);
+            this.lbl_check3.Location = new System.Drawing.Point(701, 55);
             this.lbl_check3.Margin = new System.Windows.Forms.Padding(0);
             this.lbl_check3.Name = "lbl_check3";
-            this.lbl_check3.Size = new System.Drawing.Size(261, 55);
+            this.lbl_check3.Size = new System.Drawing.Size(247, 55);
             this.lbl_check3.TabIndex = 15;
             this.lbl_check3.Text = "担当";
             this.lbl_check3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lbl_check2
             // 
+            this.lbl_check2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lbl_check2.AutoSize = true;
             this.lbl_check2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(240)))), ((int)(((byte)(253)))));
             this.lbl_check2.Font = new System.Drawing.Font("Times New Roman", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_check2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(40)))), ((int)(((byte)(85)))));
-            this.lbl_check2.Location = new System.Drawing.Point(328, 55);
+            this.lbl_check2.Location = new System.Drawing.Point(453, 55);
             this.lbl_check2.Margin = new System.Windows.Forms.Padding(0);
             this.lbl_check2.Name = "lbl_check2";
-            this.lbl_check2.Size = new System.Drawing.Size(249, 55);
+            this.lbl_check2.Size = new System.Drawing.Size(247, 55);
             this.lbl_check2.TabIndex = 14;
             this.lbl_check2.Text = "担当";
             this.lbl_check2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -151,26 +156,31 @@
             this.lbl_time4.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.lbl_time4.AutoSize = true;
             this.lbl_time4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(214)))), ((int)(((byte)(254)))));
             this.lbl_time4.Font = new System.Drawing.Font("Times New Roman", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_time4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(40)))), ((int)(((byte)(85)))));
-            this.lbl_time4.Location = new System.Drawing.Point(840, 1);
+            this.lbl_time4.Location = new System.Drawing.Point(949, 1);
             this.lbl_time4.Margin = new System.Windows.Forms.Padding(0);
             this.lbl_time4.Name = "lbl_time4";
-            this.lbl_time4.Size = new System.Drawing.Size(356, 53);
+            this.lbl_time4.Size = new System.Drawing.Size(247, 53);
             this.lbl_time4.TabIndex = 6;
             this.lbl_time4.Text = "17:30";
             this.lbl_time4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lbl_time3
             // 
+            this.lbl_time3.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lbl_time3.AutoSize = true;
             this.lbl_time3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(214)))), ((int)(((byte)(254)))));
             this.lbl_time3.Font = new System.Drawing.Font("Times New Roman", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_time3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(40)))), ((int)(((byte)(85)))));
-            this.lbl_time3.Location = new System.Drawing.Point(578, 1);
+            this.lbl_time3.Location = new System.Drawing.Point(701, 1);
             this.lbl_time3.Margin = new System.Windows.Forms.Padding(0);
             this.lbl_time3.Name = "lbl_time3";
-            this.lbl_time3.Size = new System.Drawing.Size(261, 53);
+            this.lbl_time3.Size = new System.Drawing.Size(247, 53);
             this.lbl_time3.TabIndex = 5;
             this.lbl_time3.Text = "15:20";
             this.lbl_time3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -186,72 +196,92 @@
             this.label2.Location = new System.Drawing.Point(1, 55);
             this.label2.Margin = new System.Windows.Forms.Padding(0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(151, 55);
+            this.label2.Size = new System.Drawing.Size(203, 55);
             this.label2.TabIndex = 1;
             this.label2.Text = "実施者";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lbl_time1
             // 
+            this.lbl_time1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lbl_time1.AutoSize = true;
             this.lbl_time1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(214)))), ((int)(((byte)(254)))));
             this.lbl_time1.Font = new System.Drawing.Font("Times New Roman", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_time1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(40)))), ((int)(((byte)(85)))));
-            this.lbl_time1.Location = new System.Drawing.Point(153, 1);
+            this.lbl_time1.Location = new System.Drawing.Point(205, 1);
             this.lbl_time1.Margin = new System.Windows.Forms.Padding(0);
             this.lbl_time1.Name = "lbl_time1";
-            this.lbl_time1.Size = new System.Drawing.Size(174, 53);
+            this.lbl_time1.Size = new System.Drawing.Size(247, 53);
             this.lbl_time1.TabIndex = 3;
             this.lbl_time1.Text = "09:30";
             this.lbl_time1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lbl_time2
             // 
+            this.lbl_time2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lbl_time2.AutoSize = true;
             this.lbl_time2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(214)))), ((int)(((byte)(254)))));
             this.lbl_time2.Font = new System.Drawing.Font("Times New Roman", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_time2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(40)))), ((int)(((byte)(85)))));
-            this.lbl_time2.Location = new System.Drawing.Point(328, 1);
+            this.lbl_time2.Location = new System.Drawing.Point(453, 1);
             this.lbl_time2.Margin = new System.Windows.Forms.Padding(0);
             this.lbl_time2.Name = "lbl_time2";
-            this.lbl_time2.Size = new System.Drawing.Size(249, 53);
+            this.lbl_time2.Size = new System.Drawing.Size(247, 53);
             this.lbl_time2.TabIndex = 4;
             this.lbl_time2.Text = "13:00";
             this.lbl_time2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lbl_checkTime1
             // 
+            this.lbl_checkTime1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lbl_checkTime1.AutoSize = true;
             this.lbl_checkTime1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(240)))), ((int)(((byte)(253)))));
             this.lbl_checkTime1.Font = new System.Drawing.Font("Times New Roman", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_checkTime1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(40)))), ((int)(((byte)(85)))));
-            this.lbl_checkTime1.Location = new System.Drawing.Point(153, 111);
+            this.lbl_checkTime1.Location = new System.Drawing.Point(205, 111);
             this.lbl_checkTime1.Margin = new System.Windows.Forms.Padding(0);
             this.lbl_checkTime1.Name = "lbl_checkTime1";
-            this.lbl_checkTime1.Size = new System.Drawing.Size(174, 51);
+            this.lbl_checkTime1.Size = new System.Drawing.Size(247, 51);
             this.lbl_checkTime1.TabIndex = 8;
             this.lbl_checkTime1.Text = "09:30";
             this.lbl_checkTime1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lbl_checkTime2
             // 
+            this.lbl_checkTime2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lbl_checkTime2.AutoSize = true;
             this.lbl_checkTime2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(240)))), ((int)(((byte)(253)))));
             this.lbl_checkTime2.Font = new System.Drawing.Font("Times New Roman", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_checkTime2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(40)))), ((int)(((byte)(85)))));
-            this.lbl_checkTime2.Location = new System.Drawing.Point(328, 111);
+            this.lbl_checkTime2.Location = new System.Drawing.Point(453, 111);
             this.lbl_checkTime2.Margin = new System.Windows.Forms.Padding(0);
             this.lbl_checkTime2.Name = "lbl_checkTime2";
-            this.lbl_checkTime2.Size = new System.Drawing.Size(249, 51);
+            this.lbl_checkTime2.Size = new System.Drawing.Size(247, 51);
             this.lbl_checkTime2.TabIndex = 9;
             this.lbl_checkTime2.Text = "13:00";
             this.lbl_checkTime2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lbl_checkTime3
             // 
+            this.lbl_checkTime3.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lbl_checkTime3.AutoSize = true;
             this.lbl_checkTime3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(240)))), ((int)(((byte)(253)))));
             this.lbl_checkTime3.Font = new System.Drawing.Font("Times New Roman", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_checkTime3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(40)))), ((int)(((byte)(85)))));
-            this.lbl_checkTime3.Location = new System.Drawing.Point(578, 111);
+            this.lbl_checkTime3.Location = new System.Drawing.Point(701, 111);
             this.lbl_checkTime3.Margin = new System.Windows.Forms.Padding(0);
             this.lbl_checkTime3.Name = "lbl_checkTime3";
-            this.lbl_checkTime3.Size = new System.Drawing.Size(261, 51);
+            this.lbl_checkTime3.Size = new System.Drawing.Size(247, 51);
             this.lbl_checkTime3.TabIndex = 10;
             this.lbl_checkTime3.Text = "15:20";
             this.lbl_checkTime3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -261,13 +291,14 @@
             this.lbl_checkTime4.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.lbl_checkTime4.AutoSize = true;
             this.lbl_checkTime4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(240)))), ((int)(((byte)(253)))));
             this.lbl_checkTime4.Font = new System.Drawing.Font("Times New Roman", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_checkTime4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(40)))), ((int)(((byte)(85)))));
-            this.lbl_checkTime4.Location = new System.Drawing.Point(840, 111);
+            this.lbl_checkTime4.Location = new System.Drawing.Point(949, 111);
             this.lbl_checkTime4.Margin = new System.Windows.Forms.Padding(0);
             this.lbl_checkTime4.Name = "lbl_checkTime4";
-            this.lbl_checkTime4.Size = new System.Drawing.Size(356, 51);
+            this.lbl_checkTime4.Size = new System.Drawing.Size(247, 51);
             this.lbl_checkTime4.TabIndex = 11;
             this.lbl_checkTime4.Text = "17:30";
             this.lbl_checkTime4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -283,7 +314,7 @@
             this.label3.Location = new System.Drawing.Point(1, 111);
             this.label3.Margin = new System.Windows.Forms.Padding(0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(151, 51);
+            this.label3.Size = new System.Drawing.Size(203, 51);
             this.label3.TabIndex = 2;
             this.label3.Text = "実施時間";
             this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -299,20 +330,24 @@
             this.label1.Location = new System.Drawing.Point(1, 1);
             this.label1.Margin = new System.Windows.Forms.Padding(0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(151, 53);
+            this.label1.Size = new System.Drawing.Size(203, 53);
             this.label1.TabIndex = 0;
             this.label1.Text = "通函時間";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lbl_check1
             // 
+            this.lbl_check1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lbl_check1.AutoSize = true;
             this.lbl_check1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(240)))), ((int)(((byte)(253)))));
             this.lbl_check1.Font = new System.Drawing.Font("Times New Roman", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_check1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(40)))), ((int)(((byte)(85)))));
-            this.lbl_check1.Location = new System.Drawing.Point(153, 55);
+            this.lbl_check1.Location = new System.Drawing.Point(205, 55);
             this.lbl_check1.Margin = new System.Windows.Forms.Padding(0);
             this.lbl_check1.Name = "lbl_check1";
-            this.lbl_check1.Size = new System.Drawing.Size(174, 55);
+            this.lbl_check1.Size = new System.Drawing.Size(247, 55);
             this.lbl_check1.TabIndex = 13;
             this.lbl_check1.Text = "担当";
             this.lbl_check1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -491,6 +526,7 @@
             this.Name = "frmMain";
             this.Text = "Form1";
             this.pnl_jisseki.ResumeLayout(false);
+            this.pnl_jisseki.PerformLayout();
             this.contextMenuStrip1.ResumeLayout(false);
             this.pnl_todayTanto.ResumeLayout(false);
             this.ResumeLayout(false);

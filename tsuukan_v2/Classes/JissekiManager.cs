@@ -21,20 +21,17 @@ namespace tsuukan_v2.Classes
             string tantoName2,
             int alertCount3)
         {
-            // 1. Kiểm tra lượt 通函 còn cần thực hiện không
+            
             if (nextTsuukan > lastTsuukan)
             {
                 return -1;
             }
 
-            // 2. Lấy thời gian hiện tại
             DateTime nowDt = DateTime.Now;
 
-            // 3. Tính thời gian chênh lệch
             TimeSpan difTime =
                 nowDt - DateTime.Parse(yoteiTime);
 
-            // 4. Xác định có thực hiện trễ hay không
             string overFlg;
 
             if (difTime.TotalMinutes >= alertCount3)
@@ -46,7 +43,6 @@ namespace tsuukan_v2.Classes
                 overFlg = "0";
             }
 
-            // 5. Tạo đối tượng thực績
             var data = new tsuukan_v2.MSSQL.DAT.OBJ.dat_jisseki();
 
             data.jsk_date = nowDt.ToString("yyyy/MM/dd");
@@ -65,7 +61,6 @@ namespace tsuukan_v2.Classes
             data.jsk_jikko_time = nowDt.ToString("HH:mm");
             data.jsk_overFlg = overFlg;
 
-            // 6. Đăng ký vào Database
             return dat_jisseki.Insert(data);
         }
     }
