@@ -84,8 +84,7 @@ namespace tsuukan_v2.Forms
 
             InitializeComponent();
 
-            alertCount1 = kernel32.IniReadKeyInt(
-                INI_FILE_PATH, INI_SECTION_SETTING, "alert1", -5);
+            //alertCount1 = kernel32.IniReadKeyInt(INI_FILE_PATH, INI_SECTION_SETTING, "alert1", -5);
 
             alertCount2 = kernel32.IniReadKeyInt(
                 INI_FILE_PATH, INI_SECTION_SETTING, "alert2", 0);
@@ -403,7 +402,7 @@ namespace tsuukan_v2.Forms
             DateTime yoteiTime = DateTime.Parse(
                 nowDt.ToString("yyyy/MM/dd") + " " + yoteiTimes[nextTsuukan]);
 
-            if (nowDt >= yoteiTime.AddMinutes(alertCount1))
+            if (nowDt >= yoteiTime.AddMinutes(alertCount2))
                 buttonMode();
             else
                 jissekiMode();
@@ -485,11 +484,11 @@ namespace tsuukan_v2.Forms
                 StopBlink();
                 lbl_nextTime.BackColor = Color.Yellow;
             }
-            else if (nowDt >= yoteiTime.AddMinutes(alertCount1))
-            {
-                StopBlink();
+           // else if (nowDt >= yoteiTime.AddMinutes(alertCount1))
+            //{
+              //  StopBlink();
                 //lbl_nextTime.BackColor = Color.Yellow;
-            }
+            //}
             else
             {
                 StopBlink();
