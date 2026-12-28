@@ -458,7 +458,6 @@ namespace tsuukan_v2.Forms
 
         private void UpdateAlertDisplay()
         {
-            // Không có lịch hoặc đã hoàn thành 通函
             if (lastTsuukan < 0 || nextTsuukan > lastTsuukan)
             {
                 StopBlink();
@@ -474,7 +473,6 @@ namespace tsuukan_v2.Forms
             DateTime yoteiTime = DateTime.Parse(
                 nowDt.ToString("yyyy/MM/dd") + " " + yoteiTimes[nextTsuukan]);
 
-            // Mức 3: Trễ alertCount3 phút - nhấp nháy và phát âm thanh
             if (nowDt >= yoteiTime.AddMinutes(alertCount3))
             {
                 StartBlink();
@@ -482,13 +480,11 @@ namespace tsuukan_v2.Forms
                 if (!isAlertSoundPlaying)
                     beep();
             }
-            // Mức 2: Đến ngưỡng alertCount2 - màu đỏ
             else if (nowDt >= yoteiTime.AddMinutes(alertCount2))
             {
                 StopBlink();
                 lbl_nextTime.BackColor = Color.Yellow;
             }
-            // Mức 1: Đến ngưỡng alertCount1 - màu vàng
             else if (nowDt >= yoteiTime.AddMinutes(alertCount1))
             {
                 StopBlink();

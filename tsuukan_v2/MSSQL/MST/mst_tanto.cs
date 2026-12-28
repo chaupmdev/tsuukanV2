@@ -51,8 +51,6 @@ namespace tsuukan_v2.MSSQL.MST
         public static OBJ.mst_tanto SelectByKey(string tnt_dayOfWeek) => new OBJ.mst_tanto().SELECT(tnt_dayOfWeek);
         public static List<OBJ.mst_tanto> SELECT_ALL() => new OBJ.mst_tanto().SELECT_ALL();
 
-        // 取得：今日の担当者情報
-        // [BỔ SUNG] Kiểm tra thứ (0..6) đã tồn tại trong mst_tanto chưa trước khi INSERT.
         public static bool ExistsById(string tnt_dayOfWeek)
         {
             var query = new StringBuilder();
@@ -69,7 +67,6 @@ namespace tsuukan_v2.MSSQL.MST
             return count > 0;
         }
 
-        // [BỔ SUNG] Thêm mới 1 dòng mst_tanto qua SQLServer.Instance (tham số hóa để tránh SQL injection).
         public static int InsertTanto(OBJ.mst_tanto data)
         {
             var query = new StringBuilder();
@@ -88,7 +85,6 @@ namespace tsuukan_v2.MSSQL.MST
             {
                 new SmtLib.DataBaseObjects.SqlParameter("@tnt_dayOfWeek", data.tnt_dayOfWeek ?? string.Empty),
                 new SmtLib.DataBaseObjects.SqlParameter("@tnt_youbi", data.tnt_youbi ?? string.Empty),
-                // [CHÚ Ý] Các cột tùy chọn rỗng thì đẩy DBNull.Value để lưu NULL chuẩn trên SQL Server.
                 new SmtLib.DataBaseObjects.SqlParameter("@tnt_tanto1", string.IsNullOrEmpty(data.tnt_tanto1) ? (object)DBNull.Value : data.tnt_tanto1),
                 new SmtLib.DataBaseObjects.SqlParameter("@tnt_tanto2", string.IsNullOrEmpty(data.tnt_tanto2) ? (object)DBNull.Value : data.tnt_tanto2),
                 new SmtLib.DataBaseObjects.SqlParameter("@tnt_mp3", string.IsNullOrEmpty(data.tnt_mp3) ? (object)DBNull.Value : data.tnt_mp3),
@@ -98,7 +94,6 @@ namespace tsuukan_v2.MSSQL.MST
             return SQLServer.Instance.ExecuteNonQuery(query.ToString(), prm);
         }
 
-        // [BỔ SUNG] Cập nhật theo khóa chính tnt_dayOfWeek; trả về số dòng bị ảnh hưởng (0 = không có dòng khớp).
         public static int UpdateTanto(OBJ.mst_tanto data)
         {
             var query = new StringBuilder();
@@ -122,7 +117,6 @@ namespace tsuukan_v2.MSSQL.MST
 
             return SQLServer.Instance.ExecuteNonQuery(query.ToString(), prm);
         }
-        // Cập nhật cả khóa tnt_dayOfWeek + tnt_youbi theo oldDayOfWeek
         public static int UpdateTantoWithDay(string oldDayOfWeek, OBJ.mst_tanto data)
         {
             var query = new StringBuilder();
@@ -148,7 +142,6 @@ namespace tsuukan_v2.MSSQL.MST
 
             return SQLServer.Instance.ExecuteNonQuery(query.ToString(), prm);
         }
-        // [BỔ SUNG] Xóa theo khóa chính tnt_dayOfWeek.
         public static int DeleteTanto(string tnt_dayOfWeek)
         {
             var query = new StringBuilder();

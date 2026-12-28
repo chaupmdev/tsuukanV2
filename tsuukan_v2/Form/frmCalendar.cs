@@ -17,38 +17,27 @@ namespace tsuukan_v2.Form
         {
             InitializeComponent();
         }
-        // Mặc định mở đúng năm/tháng hiện tại của hệ thống
         private int year = DateTime.Today.Year;
         private int month = DateTime.Today.Month;
 
-        // Mảng 42 ô Label (6 tuần x 7 ngày) tương ứng lưới lịch trên Designer
         private Label[] days;
 
-        // Pattern tổng hợp cho tháng đang xem:
-        // "0" = Chủ nhật / 祝日, "1" = Ngày thường, "2" = Thứ 7, "4" = 最終出勤日 (tpt_ID=4)
         private readonly Dictionary<string, string> monthPatterns = new Dictionary<string, string>();
         private readonly Dictionary<string, string> monthBikos = new Dictionary<string, string>();
 
-        // Cache toàn bộ 祝日 (mọi năm) để khi lưu 1 năm không làm mất dữ liệu năm khác
         private readonly Dictionary<string, string> holidayEntries = new Dictionary<string, string>();
-        // Cache 最終出勤日 (cal_pattern = "4") — mỗi năm giữ tối đa 1 ngày riêng
         private readonly Dictionary<string, string> lastWorkdayEntries = new Dictionary<string, string>();
 
-        // Cờ chặn vòng lặp vô hạn khi code tự gán Text cho RichTextBox / ép lại font
         private bool isSyncing = false;
-        // Cờ đánh dấu đã tải dữ liệu nền (DB + holiday.txt) ít nhất 1 lần
         private bool hasLoadedAllEntries = false;
-        // Cờ đảm bảo chỉ gắn sự kiện Paint vẽ viền/chữ "今日" một lần cho mảng days
         private bool isTodayPaintHooked = false;
 
 
         private void frmBase_Load(object sender, EventArgs e)
         {
-            // Đồng bộ lại năm/tháng hiện tại lúc form load
             year = DateTime.Today.Year;
             month = DateTime.Today.Month;
 
-            // Ánh xạ đúng thứ tự từ lb_00 -> lb_56 theo lưới lịch
             days = new Label[]
             {
                 lb_00, lb_01, lb_02, lb_03, lb_04, lb_05, lb_06,
@@ -59,9 +48,8 @@ namespace tsuukan_v2.Form
                 lb_50, lb_51, lb_52, lb_53, lb_54, lb_55, lb_56
             };
 
-            // Thiết lập font/style đồng nhất cho 2 ô nhập liệu
             InitRichTextBoxStyle(nichishuku);
-            InitRichTextBoxStyle(rtbLastWorkday); // Ô nhập 最終出勤日 (mỗi năm 1 ngày)
+            InitRichTextBoxStyle(rtbLastWorkday);
 
             LoadEntriesFromDbAndIni();
             LoadCalendar(year, month);
@@ -72,7 +60,6 @@ namespace tsuukan_v2.Form
             holidayEntries.Clear();
             lastWorkdayEntries.Clear();
 
-            // Tạm lưu ngày 最終出勤日 mới nhất theo từng năm (key = "yyyy", value = (dateKey, biko))
             var latestWorkdayByYear = new Dictionary<string, (string DateKey, string Biko)>();
 
             try
@@ -82,7 +69,6 @@ namespace tsuukan_v2.Form
                 {
                     if (string.IsNullOrWhiteSpace(r.cal_date)) continue;
 
-                    // Chuẩn hóa ngày về dạng yyyy/MM/dd để làm key đồng nhất
                     string key = r.cal_date.Trim().Replace('-', '/');
                     string p = (r.cal_pattern ?? "1").Trim();
                     string biko = (r.cal_biko ?? string.Empty).Trim();
@@ -92,13 +78,11 @@ namespace tsuukan_v2.Form
 
                     if (p == "0")
                     {
-                        // Bỏ qua Chủ nhật thuần không có ghi chú để không đổ nhầm vào ô 祝日
                         if (dt.DayOfWeek != DayOfWeek.Sunday || !string.IsNullOrEmpty(biko))
                             holidayEntries[key] = biko;
                     }
                     else if (p == "4")
                     {
-                        // Mỗi năm giữ 1 ngày 最終出勤日 riêng (nếu DB có nhiều dòng cùng năm thì lấy ngày mới nhất)
                         string yearKey = dt.ToString("yyyy");
                         if (!latestWorkdayByYear.TryGetValue(yearKey, out var current) ||
                             string.CompareOrdinal(key, current.DateKey) > 0)
@@ -117,7 +101,6 @@ namespace tsuukan_v2.Form
             foreach (var kv in latestWorkdayByYear)
                 lastWorkdayEntries[kv.Value.DateKey] = kv.Value.Biko;
 
-            // Bổ sung ngày lễ từ file ini/holiday.txt nếu DB chưa có
             foreach (var kv in LoadHolidaysFromIni())
             {
                 if (!holidayEntries.ContainsKey(kv.Key))
@@ -136,7 +119,6 @@ namespace tsuukan_v2.Form
                 string holidayPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "ini", "holiday.txt");
                 if (!File.Exists(holidayPath)) return result;
 
-                // File holiday.txt của hệ thống Nhật thường dùng Shift_JIS
                 foreach (string rawLine in File.ReadAllLines(holidayPath, Encoding.GetEncoding("Shift_JIS")))
                 {
                     string line = rawLine.Trim();
@@ -153,7 +135,6 @@ namespace tsuukan_v2.Form
             }
             catch
             {
-                // Không chặn mở form nếu thiếu file hoặc lỗi đọc ini
             }
             return result;
         }
@@ -184,11 +165,10 @@ namespace tsuukan_v2.Form
             lb_year.Text = y + "年";
             lb_month.Text = m + "月";
 
-            // Tính lại pattern cho từng ngày trong tháng đang xem
             RebuildMonthPatternsFromEntries();
 
             DateTime firstDay = new DateTime(y, m, 1);
-            int startPos = (int)firstDay.DayOfWeek; // 0 = Chủ nhật .. 6 = Thứ 7
+            int startPos = (int)firstDay.DayOfWeek;
             int totalDays = DateTime.DaysInMonth(y, m);
 
             int currentDay = 1;
@@ -196,7 +176,6 @@ namespace tsuukan_v2.Form
             {
                 if (i < startPos || currentDay > totalDays)
                 {
-                    // Ô trống đầu/cuối tháng
                     days[i].Text = "";
                     days[i].Tag = null;
                     days[i].BackColor = Color.FromArgb(255, 255, 255);
@@ -211,7 +190,6 @@ namespace tsuukan_v2.Form
                 }
             }
 
-            // Đổ dữ liệu năm hiện tại ra 2 RichTextBox rồi tô màu lưới
             SyncTextBoxesFromEntries();
             RefreshCalendarColors();
         }
@@ -221,7 +199,6 @@ namespace tsuukan_v2.Form
             monthPatterns.Clear();
             monthBikos.Clear();
 
-            // Bước 1: Khởi tạo mặc định theo thứ (CN="0", T7="2", ngày thường="1")
             int totalDays = DateTime.DaysInMonth(year, month);
             for (int d = 1; d <= totalDays; d++)
             {
@@ -238,7 +215,6 @@ namespace tsuukan_v2.Form
                 monthBikos[key] = string.Empty;
             }
 
-            // Bước 2: Ghi đè 最終出勤日 (của năm tương ứng) -> pattern "4"
             foreach (var kv in lastWorkdayEntries)
             {
                 if (monthPatterns.ContainsKey(kv.Key))
@@ -248,7 +224,6 @@ namespace tsuukan_v2.Form
                 }
             }
 
-            // Bước 3: Ghi đè 祝日 -> pattern "0" (ưu tiên cao nhất trên lưới tháng)
             foreach (var kv in holidayEntries)
             {
                 if (monthPatterns.ContainsKey(kv.Key))
@@ -274,7 +249,6 @@ namespace tsuukan_v2.Form
             rtb.ForeColor = Color.Black;
         }
 
-        // Ép toàn bộ đoạn text trong RichTextBox về cùng 1 font/màu, giữ lại vị trí con trỏ
         private void ForceUniformStyle(RichTextBox rtb)
         {
             if (rtb == null || rtb.TextLength == 0) return;
@@ -299,13 +273,11 @@ namespace tsuukan_v2.Form
             {
                 string yearPrefix = year.ToString("D4") + "/";
 
-                // 祝日: chỉ hiển thị dữ liệu thuộc năm đang chọn
                 var holidayLines = holidayEntries
                     .Where(kv => kv.Key.StartsWith(yearPrefix))
                     .OrderBy(kv => kv.Key)
                     .Select(kv => FormatLineWithBiko(kv.Key, kv.Value));
 
-                // 最終出勤日: chỉ hiển thị 1 ngày thuộc năm đang chọn (2026 riêng, 2027 riêng)
                 var workdayLines = lastWorkdayEntries
                     .Where(kv => kv.Key.StartsWith(yearPrefix))
                     .OrderBy(kv => kv.Key)
@@ -324,7 +296,6 @@ namespace tsuukan_v2.Form
             }
         }
 
-        // Thay thế dữ liệu của năm hiện tại trong cache, giữ nguyên các năm khác
         private void ReplaceEntriesForCurrentYear(Dictionary<string, string> targetStore, Dictionary<string, string> parsed)
         {
             string yearPrefix = year.ToString("D4") + "/";
@@ -335,7 +306,6 @@ namespace tsuukan_v2.Form
                 targetStore[kv.Key] = kv.Value;
         }
 
-        // Preview màu ngay khi người dùng sửa ô 祝日 (chưa bật MessageBox lỗi để tránh gián đoạn gõ)
         private void richTextBox2_TextChanged(object sender, EventArgs e)
         {
             if (isSyncing) return;
@@ -351,7 +321,6 @@ namespace tsuukan_v2.Form
             RefreshCalendarColors();
         }
 
-        // Preview màu ngay khi người dùng sửa ô 最終出勤日 (chỉ cập nhật cho năm đang xem)
         private void richTextBox1_TextChanged(object sender, EventArgs e)
         {
             if (isSyncing) return;
@@ -367,7 +336,6 @@ namespace tsuukan_v2.Form
             RefreshCalendarColors();
         }
 
-        // Parse ô 最終出勤日: bắt buộc tối đa 1 ngày duy nhất cho năm đang xem
         private void ParseSingleLastWorkdayBox(
             out Dictionary<string, string> parsed,
             out List<string> errors)
@@ -416,7 +384,6 @@ namespace tsuukan_v2.Form
                     parsed[key] = biko;
             }
 
-            // Nếu có nhiều dòng, chỉ giữ lại 1 entry đầu tiên trong parsed để preview/xử lý nhất quán
             if (parsed.Count > 1)
             {
                 var first = parsed.First();
@@ -425,7 +392,6 @@ namespace tsuukan_v2.Form
             }
         }
 
-        // Parse từng dòng trong RichTextBox, hỗ trợ cả yyyy/MM/dd lẫn MM/dd (tự ghép năm hiện tại)
         private void ParseBox(
             RichTextBox rtb,
             string boxLabel,
@@ -472,7 +438,6 @@ namespace tsuukan_v2.Form
             }
         }
 
-        // Gắn sự kiện Paint 1 lần để vẽ viền + chữ nhỏ "今日" cho ngày hôm nay
         private void EnsureTodayPaintHooks()
         {
             if (isTodayPaintHooked || days == null) return;
@@ -491,7 +456,6 @@ namespace tsuukan_v2.Form
             if (!(sender is Label lbl) || !(lbl.Tag is DateTime dt)) return;
             if (dt.Date != DateTime.Today) return;
 
-            // Viền nhấn nhẹ quanh ô hôm nay (không đè màu nền pattern)
             using (var pen = new Pen(Color.Black, 2f))
             {
                 var rect = lbl.ClientRectangle;
@@ -499,7 +463,6 @@ namespace tsuukan_v2.Form
                 e.Graphics.DrawRectangle(pen, rect);
             }
 
-            // Dòng chữ nhỏ "今日" ở mép dưới ô
             const string badge = "今日";
             using (var font = new Font("MS Gothic", 7.5f, FontStyle.Bold))
             using (var brush = new SolidBrush(Color.DodgerBlue))
@@ -523,37 +486,30 @@ namespace tsuukan_v2.Form
 
                 if (p == "0")
                 {
-                    // Chủ nhật / 祝日: nền đỏ nhạt, chữ đỏ
                     lbl.BackColor = Color.FromArgb(252, 228, 228);
                     lbl.ForeColor = Color.Red;
                 }
                 else if (lastWorkdayEntries.ContainsKey(key) || p == "4")
                 {
-                    // 最終出勤日 (pattern "4"): nền vàng nhạt
                     lbl.BackColor = Color.FromArgb(255, 248, 214);
                     lbl.ForeColor = Color.Black;
                 }
                 else if (dt.DayOfWeek == DayOfWeek.Saturday || p == "2")
                 {
-                    // Thứ 7 mặc định (pattern "2"): nền xanh dương nhạt
                     lbl.BackColor = Color.FromArgb(233, 246, 254);
                     lbl.ForeColor = Color.Black;
                 }
                 else
                 {
-                    // Ngày thường (pattern "1"): nền trắng
                     lbl.BackColor = Color.FromArgb(255, 255, 255);
                     lbl.ForeColor = Color.Black;
                 }
-
-                // Cập nhật lại viền/chữ "今日" sau khi đổi màu hoặc đổi tháng
                 lbl.Invalidate();
             }
         }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            // Validate đầy đủ cả 2 ô trước khi lưu
             var allErrors = new List<string>();
             ParseBox(nichishuku, "祝日", out var holidays, out var errHoliday);
             ParseSingleLastWorkdayBox(out var workdays, out var errWorkday);
@@ -561,7 +517,6 @@ namespace tsuukan_v2.Form
             allErrors.AddRange(errHoliday);
             allErrors.AddRange(errWorkday);
 
-            // Chặn trùng ngày giữa 祝日 và 最終出勤日
             foreach (var dupDate in holidays.Keys.Intersect(workdays.Keys).OrderBy(x => x))
                 allErrors.Add($"日付 {dupDate} が「祝日」と「最終出勤日」の両方で重複しています。");
 
@@ -585,15 +540,12 @@ namespace tsuukan_v2.Form
 
                 string yearPrefix = year.ToString("D4") + "/";
 
-                // 1. Lưu toàn bộ 祝日 của năm hiện tại (pattern "0")
                 foreach (var kv in holidayEntries.Where(x => x.Key.StartsWith(yearPrefix)).OrderBy(x => x.Key))
                     SaveCalendarRow(kv.Key, "0", kv.Value);
 
-                // 2. Lưu 最終出勤日 của năm hiện tại (tối đa 1 ngày, pattern "4")
                 foreach (var kv in lastWorkdayEntries.Where(x => x.Key.StartsWith(yearPrefix)).Take(1))
                     SaveCalendarRow(kv.Key, "4", kv.Value);
 
-                // 3. Lưu các ngày trong tháng đang xem theo pattern đã tính
                 foreach (var kv in monthPatterns.OrderBy(x => x.Key))
                 {
                     string biko = monthBikos.ContainsKey(kv.Key) ? monthBikos[kv.Key] : string.Empty;
@@ -613,7 +565,6 @@ namespace tsuukan_v2.Form
             }
         }
 
-        // Upsert 1 dòng vào mst_calender (có thì Update, chưa có thì Insert + Update biko nếu cần)
         private void SaveCalendarRow(string calDate, string calPattern, string calBiko)
         {
             int affected;
