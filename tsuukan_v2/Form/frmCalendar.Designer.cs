@@ -115,9 +115,9 @@ namespace tsuukan_v2.Form
             this.panel1.Controls.Add(this.lb_year);
             this.panel1.Controls.Add(this.btnNext);
             this.panel1.Controls.Add(this.btnPrev);
-            this.panel1.Location = new System.Drawing.Point(12, 24);
+            this.panel1.Location = new System.Drawing.Point(10, 24);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(489, 60);
+            this.panel1.Size = new System.Drawing.Size(491, 60);
             this.panel1.TabIndex = 9;
             // 
             // label1
@@ -141,7 +141,7 @@ namespace tsuukan_v2.Form
             this.lb_month.Font = new System.Drawing.Font("Yu Gothic UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.lb_month.Location = new System.Drawing.Point(173, 10);
             this.lb_month.Name = "lb_month";
-            this.lb_month.Size = new System.Drawing.Size(84, 37);
+            this.lb_month.Size = new System.Drawing.Size(86, 37);
             this.lb_month.TabIndex = 3;
             this.lb_month.TabStop = false;
             this.lb_month.Text = "1月";
